@@ -22,7 +22,7 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender libegl1 libgl1 libegl-mesa0
       - name: Generate Blender scene, render, and GLB
         run: blender -b --python skyline.py
       - name: Prepare Pages site
