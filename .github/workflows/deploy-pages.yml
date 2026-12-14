@@ -1,5 +1,4 @@
-name: Deploy World Scope to GitHub Pages
-
+name: Build Blender scene and deploy interactive 3D viewer
 on:
   push:
     branches: ["main"]
@@ -20,12 +19,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Upload site
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Generate Blender scene, render, and GLB
+        run: blender -b --python skyline.py
+      - name: Prepare Pages site
+        run: |
+          mkdir -p site
+          cp index.html world_scope_city.glb world_scope_city.png site/
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
