@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b192c">
+  <meta name="description" content="World Scope explores technology, science, countries, culture, history and our changing planet.">
+  <title>World Scope — Explore Beyond Borders</title>
+  <style>
+    :root{--navy:#0b192c;--panel:#10243b;--cyan:#00d4ff;--gold:#f5b700;--muted:#a9b8c9;--white:#f4f8fc}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--navy);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#0b192ceF;border-bottom:1px solid #ffffff18;backdrop-filter:blur(14px)}
+    nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;font-size:1.35rem;letter-spacing:.04em}.brand span{color:var(--cyan)}
+    .links{display:flex;gap:26px;color:var(--muted);font-size:.95rem}.links a:hover{color:var(--cyan)}
+    .hero{min-height:620px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px;padding:75px 0}
+    .eyebrow{color:var(--gold);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem}
+    h1{font-size:clamp(3rem,7vw,5.7rem);line-height:1.02;letter-spacing:-.055em;margin:18px 0}.hero h1 span{color:var(--cyan)}
+    .lead{max-width:590px;color:var(--muted);font-size:1.12rem}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:800;border:1px solid var(--cyan);transition:.2s}.primary{background:var(--cyan);color:#061321}.btn:hover{transform:translateY(-3px)}
+    .globe{width:min(100%,440px);aspect-ratio:1;margin:auto;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#1c5771 0,#12334d 32%,#0b192c 69%);box-shadow:0 0 80px #00d4ff22,inset 0 0 45px #00d4ff22}
+    .globe:before,.globe:after{content:"";position:absolute;border:1px solid #00d4ff66;border-radius:50%;inset:9% 24%}
+    .globe:after{inset:24% 9%;transform:rotate(90deg)}.globe svg{width:72%;height:72%;opacity:.8}
+    .orbit{position:absolute;inset:-5%;border:1px solid #f5b70066;border-radius:50%;transform:rotate(-24deg) scaleY(.35)}
+    .section{padding:75px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}.section-head h2{font-size:clamp(2rem,4vw,3rem);margin:8px 0}.section-head p{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tile{padding:25px;border-radius:20px;background:linear-gradient(145deg,#132b45,#0e2035);border:1px solid #ffffff14;min-height:190px;transition:.25s}.tile:hover{transform:translateY(-6px);border-color:#00d4ff77}
+    .tile .icon{font-size:2rem}.tile h3{margin:12px 0 5px}.tile p{margin:0;color:var(--muted);font-size:.94rem}
+    .mission{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;background:#10243b;border:1px solid #ffffff14;border-radius:26px;padding:clamp(25px,5vw,55px)}
+    .mission h2{font-size:2.5rem;line-height:1.1;margin:10px 0}.mission p{color:var(--muted)}
+    .quote{font-size:1.45rem;font-weight:700;color:var(--cyan);border-left:3px solid var(--gold);padding-left:22px}
+    footer{border-top:1px solid #ffffff18;padding:28px 0;color:var(--muted);font-size:.9rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:760px){.links{gap:12px;font-size:.82rem}.hero{grid-template-columns:1fr;text-align:center;padding:60px 0}.lead{margin:auto}.actions{justify-content:center}.globe{width:min(78vw,340px)}.grid{grid-template-columns:1fr 1fr}.mission{grid-template-columns:1fr}}
+    @media(max-width:480px){.links a:nth-child(2),.links a:nth-child(3){display:none}.grid{grid-template-columns:1fr}.hero{min-height:auto}}
+  </style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#">WORLD <span>SCOPE</span></a><div class="links"><a href="#explore">Explore</a><a href="#mission">Our Mission</a><a href="#about">About</a></div></nav></header>
+<main>
+  <section class="hero wrap">
+    <div><div class="eyebrow">Knowledge without borders</div><h1>Explore <span>Beyond</span> Borders.</h1><p class="lead">Discover the ideas, innovations, cultures and stories shaping our world. One planet. Countless perspectives. Endless curiosity.</p><div class="actions"><a class="btn primary" href="#explore">Start Exploring ↗</a><a class="btn" href="#mission">Our Story</a></div></div>
+    <div class="globe" aria-label="Stylized glowing globe illustration"><div class="orbit"></div><svg viewBox="0 0 300 300" fill="none" aria-hidden="true"><circle cx="150" cy="150" r="112" stroke="#00D4FF" stroke-width="2"/><ellipse cx="150" cy="150" rx="52" ry="112" stroke="#00D4FF" stroke-width="1.5"/><ellipse cx="150" cy="150" rx="112" ry="42" stroke="#00D4FF" stroke-width="1.5"/><path d="M48 112H252M38 150H262M48 188H252" stroke="#00D4FF" stroke-width="1.5"/><path d="m100 75 23 13 9 25-15 18 9 22-20 18-8 31M178 43l-8 29 19 18-5 22 25 14-8 25 23 17M119 205l17 15-4 32" stroke="#F5B700" stroke-width="2" stroke-linecap="round"/></svg></div>
+  </section>
+  <section class="section wrap" id="explore"><div class="section-head"><div class="eyebrow">Discover the world</div><h2>Explore Every Dimension</h2><p>From breakthrough inventions to the stories of nations, follow your curiosity wherever it leads.</p></div>
+    <div class="grid">
+      <article class="tile"><div class="icon">🚀</div><h3>Technology</h3><p>Discover inventions, AI, robotics and the future of innovation.</p></article>
+      <article class="tile"><div class="icon">🔬</div><h3>Science</h3><p>Explore the mysteries of physics, chemistry, biology and space.</p></article>
+      <article class="tile"><div class="icon">🌍</div><h3>Countries &amp; Cultures</h3><p>Meet the people, places, traditions and ideas of every nation.</p></article>
+      <article class="tile"><div class="icon">🏛️</div><h3>History</h3><p>Uncover the events and civilizations that shaped our present.</p></article>
+      <article class="tile"><div class="icon">🌱</div><h3>Our Planet</h3><p>Understand nature, climate, ecosystems and our shared future.</p></article>
+      <article class="tile"><div class="icon">🎥</div><h3>Documentaries</h3><p>Go deeper with thoughtful stories and visual journeys.</p></article>
+    </div>
+  </section>
+  <section class="section wrap" id="mission"><div class="mission"><div><div class="eyebrow">Why World Scope</div><h2>Curiosity connects us all.</h2><p>Our mission is to make learning about our world exciting, accessible and inspiring. We believe knowledge helps people see beyond borders and imagine a better future.</p></div><div class="quote">“The more we understand the world, the more possibilities we can create.”</div></div></section>
+</main>
+<footer id="about"><div class="wrap foot"><span>© <span id="year"></span> World Scope. Explore beyond borders.</span><span>Curiosity • Discovery • Knowledge</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
