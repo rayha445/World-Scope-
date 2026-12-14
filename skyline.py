@@ -1,4 +1,7 @@
-import bpy, math, random
+import bpy, math, random, os
+
+OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 from mathutils import Vector
 
 # World Scope: procedural 3D recreation of the supplied city skyline.
@@ -171,11 +174,11 @@ scene.render.engine='BLENDER_EEVEE'
 scene.eevee.taa_render_samples=64
 scene.render.resolution_x=1200; scene.render.resolution_y=1600; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG'
-scene.render.filepath='world_scope_city.png'
+scene.render.filepath=os.path.join(OUTPUT_DIR, 'world_scope_city.png')
 scene.view_settings.view_transform='AgX'
 scene.camera.data.dof.use_dof=False
 # Save editable scene and render a preview
-bpy.ops.wm.save_as_mainfile(filepath='world_scope_city.blend')
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUTPUT_DIR, 'world_scope_city.blend'))
 bpy.ops.render.render(write_still=True)
-bpy.ops.export_scene.gltf(filepath='world_scope_city.glb', export_format='GLB')
+bpy.ops.export_scene.gltf(filepath=os.path.join(OUTPUT_DIR, 'world_scope_city.glb'), export_format='GLB')
 print('Created world_scope_city.blend, world_scope_city.png and world_scope_city.glb')
