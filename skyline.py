@@ -167,7 +167,7 @@ cam=bpy.context.object; target=Vector((0,7,21)); cam.rotation_euler=(target-Vect
 cam.data.lens=58; bpy.context.scene.camera=cam
 
 scene=bpy.context.scene
-scene.render.engine='BLENDER_EEVEE_NEXT'
+scene.render.engine='BLENDER_EEVEE'
 scene.eevee.taa_render_samples=64
 scene.render.resolution_x=1200; scene.render.resolution_y=1600; scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG'
