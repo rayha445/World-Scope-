@@ -37,7 +37,7 @@ const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,300);camer
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
 const mat=(c,rough=1)=>new THREE.MeshStandardMaterial({color:c,roughness:rough});
 const grass=mat(0x5caa58),darkGrass=mat(0x397d45),trunk=mat(0x795039),leaf=mat(0x2e8a50),leaf2=mat(0x57a85a),stone=mat(0xb7b2a1),roof=mat(0x873f36),wall=mat(0xf0dfb8),wood=mat(0x68442e),glass=new THREE.MeshStandardMaterial({color:0x8ed4e8,roughness:.25,metalness:.1});
-const cube=new THREE.BoxGeometry(1,1,1);
+const cube=new THREE.BoxGeometry(1,1,1);const solidObjects=[];
 function block(x,y,z,sx,sy,sz,m){let o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;o.userData.breakable=true;o.userData.solid=true;o.userData.blockType=m===trunk?1:m===stone?2:0;scene.add(o);solidObjects.push(o);return o}
 const ground=block(0,-.55,0,180,1,180,grass);ground.userData.breakable=false;
 for(let i=0;i<420;i++){let x=(Math.random()-.5)*130,z=(Math.random()-.5)*130;if(Math.abs(x)<11&&z<8&&z>-18)continue;let h=.4+Math.random()*1.7;block(x,-.05,z,.7+Math.random()*.8,h,.7+Math.random()*.8,Math.random()>.5?grass:darkGrass)}
