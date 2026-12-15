@@ -3,85 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>EVENT HORIZON — A Lost World</title>
+<title>WORLD SCOPE — Black Hole Lost World</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030711;color:#edf7ff;font-family:Inter,ui-sans-serif,system-ui,Arial}canvas{display:block}
-#ui{position:fixed;inset:0;pointer-events:none}.top{position:absolute;top:24px;left:28px}.eyebrow{font-size:9px;letter-spacing:.36em;color:#8bc7db}.logo{font-size:clamp(17px,3vw,25px);font-weight:800;letter-spacing:.12em;margin-top:6px}.logo em{font-style:normal;color:#ff9b61}
-#coords{position:absolute;right:26px;top:22px;text-align:right;font:10px/1.8 ui-monospace,monospace;letter-spacing:.12em;color:#b5c9d9;text-shadow:0 2px 8px #000}
-#objective{position:absolute;left:28px;top:104px;padding:12px 15px;border-left:2px solid #ff985f;background:linear-gradient(90deg,#081725bb,transparent);font-size:11px;letter-spacing:.08em;color:#d4e5ef}#objective b{display:block;color:#ffb17d;font-size:9px;letter-spacing:.2em;margin-bottom:5px}
-#reticle{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);opacity:.75}#reticle:before,#reticle:after{content:"";position:absolute;background:#d9f4ff;box-shadow:0 0 8px #8adfff}#reticle:before{width:1px;height:22px;left:10px}#reticle:after{height:1px;width:22px;top:10px}
-#bottom{position:absolute;bottom:25px;left:28px;font:9px/1.9 ui-monospace,monospace;color:#9cb5c7;letter-spacing:.12em}
-#energy{position:absolute;bottom:27px;right:28px;width:155px;text-align:right;font:9px ui-monospace,monospace;letter-spacing:.16em;color:#a9c3d2}.bar{height:3px;background:#263a49;margin-top:8px}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff8c56,#ffe0a1);box-shadow:0 0 10px #ff8c56}
-#intro{pointer-events:auto;position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#10263855,#02050deF 70%);backdrop-filter:blur(7px);transition:opacity .8s}.card{width:min(92vw,580px);padding:clamp(25px,5vw,48px);text-align:center;border:1px solid #a8d8ef35;background:linear-gradient(145deg,#0b1c2bdc,#050b16ed);box-shadow:0 25px 100px #000b;position:relative}.card:before,.card:after{content:"";position:absolute;width:35px;height:35px;border-color:#ff9865}.card:before{left:-1px;top:-1px;border-left:2px solid;border-top:2px solid}.card:after{right:-1px;bottom:-1px;border-right:2px solid;border-bottom:2px solid}.card .eyebrow{color:#ffae7a}.card h1{font-size:clamp(36px,8vw,68px);line-height:.95;letter-spacing:.06em;margin:18px 0 12px}.card h1 span{color:#ff9b61}.card p{max-width:410px;margin:0 auto 24px;color:#afc5d5;font-size:12px;line-height:1.8}.card button{pointer-events:auto;border:1px solid #ffad78;background:linear-gradient(110deg,#ff9c65,#f2c18a);color:#151019;padding:14px 27px;font-weight:900;letter-spacing:.18em;font-size:10px;cursor:pointer;box-shadow:0 0 28px #ff8a4b44}
-#mobile{display:none;position:absolute;bottom:90px;left:18px;gap:6px;pointer-events:auto}#mobile button,#actions button{width:46px;height:44px;background:#071522bb;border:1px solid #a6d9ed66;color:#e9f7ff;border-radius:7px;font-size:16px}#actions{display:none;position:absolute;right:18px;bottom:90px;gap:7px;pointer-events:auto}
-@media(pointer:coarse){#mobile,#actions{display:flex}#bottom{bottom:15px}#energy{bottom:18px}#objective{top:95px;left:18px}#coords{right:18px;top:16px}.top{left:18px;top:17px}}
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111a;color:#eef8ff;font-family:Inter,system-ui,Arial}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 8px #001}#brand{position:absolute;top:18px;left:20px;font-weight:900;letter-spacing:.17em;font-size:18px}#brand span{color:#ffc078}#sub{font-size:8px;letter-spacing:.3em;color:#a9c9d6;margin-top:4px}
+#mission{position:absolute;top:76px;left:20px;padding:10px 13px;background:#071b22b8;border-left:2px solid #ffc078;font-size:11px;line-height:1.55;color:#d9edf1;max-width:240px}#mission b{display:block;color:#ffc078;font-size:9px;letter-spacing:.18em;margin-bottom:3px}
+#stats{position:absolute;top:18px;right:20px;text-align:right;font:10px/1.7 ui-monospace,monospace;color:#c7e2ed;letter-spacing:.08em}.meter{height:5px;width:130px;background:#20343b;margin:3px 0 7px auto;border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#65d68b,#c8ed8b);width:100%}#health i{background:linear-gradient(90deg,#ed665c,#ffb078)}#cross{position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);opacity:.8}#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 6px #9ff}#cross:before{left:9px;width:2px;height:20px}#cross:after{top:9px;height:2px;width:20px}
+#inventory{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);display:flex;gap:5px;pointer-events:auto}.slot{width:48px;height:48px;border:1px solid #a9d6c777;background:#071b20cc;border-radius:7px;text-align:center;padding-top:5px;font-size:9px;color:#d9f3e5}.slot strong{display:block;font-size:17px;color:#fff}.slot.active{border:2px solid #ffc078;background:#254234dd}
+#help{position:absolute;bottom:18px;left:20px;font:9px/1.7 ui-monospace,monospace;letter-spacing:.08em;color:#c1d5d5}
+#buttons{position:absolute;right:18px;bottom:20px;display:flex;gap:7px;pointer-events:auto}#buttons button,#pad button{background:#0b252acc;color:white;border:1px solid #a8d5c877;border-radius:9px;min-width:46px;height:44px;font-size:13px}
+#pad{display:none;position:absolute;left:14px;bottom:85px;pointer-events:auto;display:grid;grid-template-columns:42px 42px 42px;gap:4px}#pad button{min-width:42px;height:40px}#pad .empty{visibility:hidden}
+#intro{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#315a4a88,#06121beF 72%);backdrop-filter:blur(7px);pointer-events:auto;transition:opacity .7s}.panel{width:min(92vw,590px);padding:34px 28px;text-align:center;border:1px solid #b9e4cf55;background:linear-gradient(145deg,#102b2bdd,#07141dee);box-shadow:0 25px 100px #000b}.eyebrow{font-size:9px;letter-spacing:.3em;color:#b4e5c3}.panel h1{font-size:clamp(34px,8vw,65px);line-height:.94;margin:16px 0 12px;letter-spacing:.05em}.panel h1 span{color:#ffc078}.panel p{font-size:12px;line-height:1.8;color:#c1d5d5;max-width:450px;margin:0 auto 20px}.panel button{background:linear-gradient(110deg,#ffc078,#e9dc9c);color:#172019;border:0;padding:14px 24px;font-weight:900;letter-spacing:.14em;border-radius:4px}
+@media(pointer:coarse){#pad{display:grid}#help{display:none}#buttons{bottom:24px;right:12px;flex-direction:column}#buttons button{height:40px}#stats{top:12px;right:12px}#brand{top:12px;left:12px}#mission{top:67px;left:12px;max-width:190px;font-size:10px}#inventory{bottom:10px;left:50%;gap:3px}.slot{width:40px;height:42px;font-size:8px}.slot strong{font-size:14px}}
 </style>
 </head>
 <body>
-<div id="ui">
- <div class="top"><div class="eyebrow">FIELD REPORT 07 / UNKNOWN SYSTEM</div><div class="logo">EVENT <em>HORIZON</em></div></div>
- <div id="coords">SECTOR: N-07<br>LOCAL TIME: <span id="time">04:17</span><br>ATMOSPHERE: UNKNOWN</div>
- <div id="objective"><b>MISSION DIRECTIVE</b>Reach the luminous fragments.<br>Observe the anomaly.</div>
- <div id="reticle"></div>
- <div id="bottom">W A S D — MOVE &nbsp; / &nbsp; MOUSE — LOOK<br>SHIFT — SPRINT &nbsp; / &nbsp; SPACE — HOP</div>
- <div id="energy">SUIT POWER <span id="power">100</span>%<div class="bar"><i id="powerbar"></i></div></div>
- <div id="mobile"><button data-k="w">▲</button><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div>
- <div id="actions"><button id="jump">↑</button></div>
- <div id="intro"><div class="card"><div class="eyebrow">AN INTERACTIVE SCI-FI EXPLORATION</div><h1>EVENT<br><span>HORIZON</span></h1><p>You awaken on a forgotten world. A black hole tears through the sky above an alien valley. Strange fragments pulse across the surface. The horizon is not what it seems.</p><button id="enter">BEGIN EXPLORATION</button><p style="margin:18px auto 0;font-size:9px;letter-spacing:.13em">DESKTOP: WASD + MOUSE &nbsp; • &nbsp; MOBILE: TOUCH CONTROLS</p></div></div>
+<div id="hud">
+ <div id="brand">WORLD <span>SCOPE</span><div id="sub">BLACK HOLE • LOST WORLD</div></div>
+ <div id="mission"><b>WORLD OBJECTIVE</b><span id="goal">Explore the valley. Collect 5 star fragments.</span></div>
+ <div id="stats">HEALTH <span id="hpv">100</span><div class="meter" id="health"><i id="hpbar"></i></div>ENERGY <span id="ev">100</span><div class="meter"><i id="ebar"></i></div><span id="clock">DAY 01 • 08:00</span></div>
+ <div id="cross"></div>
+ <div id="help">WASD MOVE • MOUSE LOOK • SHIFT RUN<br>LEFT CLICK MINE • RIGHT CLICK PLACE • 1/2/3 SELECT • E FORAGE • P SAVE</div>
+ <div id="inventory"><div class="slot active" data-slot="1">GRASS<strong id="grassCount">24</strong></div><div class="slot" data-slot="2">WOOD<strong id="woodCount">16</strong></div><div class="slot" data-slot="3">STONE<strong id="stoneCount">16</strong></div></div>
+ <div id="pad"><button class="empty"></button><button data-key="w">▲</button><button class="empty"></button><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
+ <div id="buttons"><button id="jump">JUMP</button><button id="mine">MINE</button><button id="place">PLACE</button><button id="forage">FORAGE</button></div>
 </div>
+<div id="intro"><div class="panel"><div class="eyebrow">A VOXEL OPEN-WORLD ADVENTURE</div><h1>WORLD<br><span>SCOPE</span></h1><p>A peaceful green valley, charming European cottages, roaming animals — and a colossal black hole bending the sky. Explore, build, collect fragments and discover the lost world.</p><button id="start">ENTER THE WORLD</button><p style="font-size:9px;letter-spacing:.12em;margin-top:16px">DESKTOP: WASD + MOUSE • MOBILE: TOUCH PAD + ACTIONS</p></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x071321);scene.fog=new THREE.FogExp2(0x071321,.012);
-const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,500);camera.position.set(0,2,15);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;document.body.appendChild(renderer.domElement);
-const mat=(c,r=.85,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const groundMat=mat(0x263b43),rockMat=mat(0x35464e),darkRock=mat(0x182b38),crystalMat=new THREE.MeshStandardMaterial({color:0x65d8e5,emissive:0x147c9b,emissiveIntensity:1.7,metalness:.25,roughness:.2}),amberMat=new THREE.MeshStandardMaterial({color:0xffa36b,emissive:0xa83e20,emissiveIntensity:1.2,roughness:.3});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(420,420,1,1),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.35;ground.receiveShadow=true;scene.add(ground);
-// sculpted alien ridges and distant mesas
-for(let i=0;i<55;i++){const a=Math.random()*Math.PI*2,r=35+Math.random()*100,h=5+Math.random()*19;const g=new THREE.ConeGeometry(7+Math.random()*13,h,5+Math.floor(Math.random()*3));const o=new THREE.Mesh(g,i%3===0?darkRock:rockMat);o.position.set(Math.cos(a)*r,h/2-1,Math.sin(a)*r-28);o.rotation.y=Math.random()*2;o.scale.z=1.3+Math.random();o.castShadow=true;o.receiveShadow=true;scene.add(o)}
-// fractured stone shelves around the valley
-for(let i=0;i<100;i++){const x=(Math.random()-.5)*115,z=(Math.random()-.5)*115;if(Math.abs(x)<12&&z<5&&z>-35)continue;const o=new THREE.Mesh(new THREE.DodecahedronGeometry(.7+Math.random()*2,0),i%4===0?darkRock:rockMat);o.position.set(x,-.1+Math.random()*.15,z);o.scale.y=.35+Math.random()*.8;o.rotation.set(Math.random(),Math.random(),Math.random());o.castShadow=true;o.receiveShadow=true;scene.add(o)}
-// alien spires, with emissive veins
-const spires=[];for(let i=0;i<32;i++){const a=Math.random()*Math.PI*2,r=10+Math.random()*48,x=Math.cos(a)*r,z=Math.sin(a)*r-12,h=1.8+Math.random()*5;const mesh=new THREE.Mesh(new THREE.OctahedronGeometry(1,0),crystalMat);mesh.position.set(x,h/2-.1,z);mesh.scale.set(.55,h,.55);mesh.rotation.y=Math.random()*3;mesh.castShadow=true;scene.add(mesh);spires.push({mesh,base:h,phase:Math.random()*6})}
-// glowing alien plants
-for(let i=0;i<95;i++){const x=(Math.random()-.5)*80,z=(Math.random()-.5)*90;const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.07,.7,5),mat(0x456b65));stem.position.set(x,.25,z);scene.add(stem);const bulb=new THREE.Mesh(new THREE.IcosahedronGeometry(.18+Math.random()*.12,1),i%3?crystalMat:amberMat);bulb.position.set(x,.68,z);scene.add(bulb)}
-// black hole: physically dark center, luminous warped accretion disc, lens halo
-const anomaly=new THREE.Group();anomaly.position.set(0,31,-84);scene.add(anomaly);
-const core=new THREE.Mesh(new THREE.SphereGeometry(8.2,64,48),new THREE.MeshBasicMaterial({color:0x010106}));core.scale.set(1,1,.72);anomaly.add(core);
-const disc=new THREE.Mesh(new THREE.TorusGeometry(12.2,2.0,24,180),new THREE.MeshBasicMaterial({color:0xff8a49,side:THREE.DoubleSide,transparent:true,opacity:.88}));disc.rotation.x=1.25;disc.scale.set(1.25,.48,1);anomaly.add(disc);
-const inner=new THREE.Mesh(new THREE.TorusGeometry(10.1,.55,18,160),new THREE.MeshBasicMaterial({color:0xffd2a0,transparent:true,opacity:.95}));inner.rotation.x=1.25;inner.scale.set(1.25,.48,1);anomaly.add(inner);
-const halo=new THREE.Mesh(new THREE.TorusGeometry(9.1,.12,12,160),new THREE.MeshBasicMaterial({color:0x9bdcf5,transparent:true,opacity:.55}));halo.rotation.x=1.25;halo.scale.set(1.25,.48,1);anomaly.add(halo);
-const corona=new THREE.PointLight(0xff8549,180,130);corona.position.copy(anomaly.position);scene.add(corona);
-const rim=new THREE.Mesh(new THREE.SphereGeometry(9.3,48,32),new THREE.MeshBasicMaterial({color:0x4b7895,wireframe:true,transparent:true,opacity:.12}));anomaly.add(rim);
-// star field
-const starPositions=[];for(let i=0;i<2600;i++){const r=170+Math.random()*180,a=Math.random()*Math.PI*2;starPositions.push(Math.cos(a)*r,(Math.random()-.5)*180,Math.sin(a)*r-55)}const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));const starfield=new THREE.Points(sg,new THREE.PointsMaterial({color:0xc6e9ff,size:.42,transparent:true,opacity:.9}));scene.add(starfield);
-// distant gas giant
-const planet=new THREE.Mesh(new THREE.SphereGeometry(13,48,40),new THREE.MeshStandardMaterial({color:0x9b6570,roughness:1,emissive:0x301b35,emissiveIntensity:.5}));planet.position.set(62,42,-135);scene.add(planet);const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(13.8,48,40),new THREE.MeshBasicMaterial({color:0x9b8ad0,transparent:true,opacity:.12,side:THREE.BackSide}));atmosphere.position.copy(planet.position);scene.add(atmosphere);
-// lights
-scene.add(new THREE.HemisphereLight(0x9bc9e6,0x18252c,1.15));const key=new THREE.DirectionalLight(0xffc49b,2.4);key.position.set(-35,55,25);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-75;key.shadow.camera.right=75;key.shadow.camera.top=75;key.shadow.camera.bottom=-75;scene.add(key);
-const fill=new THREE.PointLight(0x3b9bbd,55,80);fill.position.set(-18,8,-20);scene.add(fill);
-// floating fragments to collect
-const fragments=[];let collected=0;for(let i=0;i<9;i++){const a=i/9*Math.PI*2,r=9+(i%3)*4;const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.65,1),i%2?crystalMat:amberMat);crystal.position.set(Math.cos(a)*r,.9+Math.random()*1.3,Math.sin(a)*r-14);crystal.castShadow=true;scene.add(crystal);fragments.push({mesh:crystal,phase:Math.random()*6})}
-let yaw=0,pitch=0,locked=false;const keys={};const player=new THREE.Vector3(0,1.8,14);let vertical=0,grounded=true,power=100;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c8df);scene.fog=new THREE.Fog(0x91c8df,75,180);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,350);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
+const mat=(c,r=.9)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const materials={grass:mat(0x66a94f),wood:mat(0x80502f),stone:mat(0x828b8c),leaf:mat(0x347b45),leaf2:mat(0x4d984f),trunk:mat(0x765035),roof:mat(0x9a4938),wall:mat(0xe5d4ad),dark:mat(0x39454a),water:new THREE.MeshStandardMaterial({color:0x4aacc4,roughness:.22,metalness:.25}),flower:mat(0xf4d66c)};
+const hemi=new THREE.HemisphereLight(0xd8efff,0x40552e,1.4);scene.add(hemi);const sun=new THREE.DirectionalLight(0xffedc7,2.1);sun.position.set(-35,55,28);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-65;sun.shadow.camera.right=65;sun.shadow.camera.top=65;sun.shadow.camera.bottom=-65;scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(240,240),materials.grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.55;ground.receiveShadow=true;scene.add(ground);
+const cubeGeo=new THREE.BoxGeometry(1,1,1);const blocks=[];const blockGroup=new THREE.Group();scene.add(blockGroup);
+function addBlock(x,y,z,type){const m=new THREE.Mesh(cubeGeo,materials[type]);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;m.userData={type,block:true};blockGroup.add(m);blocks.push(m);return m}
+function tree(x,z,s=1){const t=new THREE.Mesh(new THREE.CylinderGeometry(.24*s,.32*s,2.2*s,7),materials.trunk);t.position.set(x,.55*s,z);t.castShadow=true;scene.add(t);for(let j=0;j<3;j++){const l=new THREE.Mesh(new THREE.BoxGeometry((2.2-j*.25)*s,1.4*s,(2.2-j*.25)*s),j===1?materials.leaf2:materials.leaf);l.position.set(x,(1.55+j*.72)*s,z);l.castShadow=true;scene.add(l)}}
+function cottage(x,z){const base=new THREE.Mesh(new THREE.BoxGeometry(9,5.2,7),materials.wall);base.position.set(x,2.05,z);base.castShadow=true;base.receiveShadow=true;scene.add(base);const roof=new THREE.Mesh(new THREE.ConeGeometry(6.7,3.5,4),materials.roof);roof.rotation.y=Math.PI/4;roof.position.set(x,6.35,z);roof.scale.set(1,1,.78);roof.castShadow=true;scene.add(roof);const door=new THREE.Mesh(new THREE.BoxGeometry(1.25,2.6,.15),materials.dark);door.position.set(x,1.25,z-3.57);scene.add(door);for(const dx of [-2.8,2.8]){const w=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.35,.16),new THREE.MeshStandardMaterial({color:0x79c4d5,emissive:0x173c4a}));w.position.set(x+dx,2.65,z-3.58);scene.add(w)}}
+cottage(-17,-13);cottage(22,-24);cottage(30,12);
+for(let i=0;i<65;i++){let x=(Math.random()-.5)*150,z=(Math.random()-.5)*145;if(Math.abs(x)<34&&z<12&&z>-38)continue;tree(x,z,.65+Math.random()*.75)}
+// voxel paths and scattered stones
+for(let i=0;i<55;i++){const x=(Math.random()-.5)*90,z=(Math.random()-.5)*90;if(Math.abs(x)<6&&z<8&&z>-40)continue;addBlock(Math.round(x),-.1,Math.round(z),'stone')}
+for(let z=-40;z<15;z+=2)addBlock(Math.round(Math.sin(z*.12)*1.2),-.05,z,'stone');
+// pond
+const pond=new THREE.Mesh(new THREE.CircleGeometry(8,48),materials.water);pond.rotation.x=-Math.PI/2;pond.position.set(12,-.48,-5);scene.add(pond);
+// flowers
+for(let i=0;i<100;i++){const x=(Math.random()-.5)*90,z=(Math.random()-.5)*90;const f=new THREE.Mesh(new THREE.SphereGeometry(.13,7,6),materials.flower);f.position.set(x,.18,z);scene.add(f)}
+// black hole, accretion disc and distant celestial objects
+const hole=new THREE.Group();hole.position.set(0,39,-88);scene.add(hole);const core=new THREE.Mesh(new THREE.SphereGeometry(9,64,48),new THREE.MeshBasicMaterial({color:0x010107}));core.scale.set(1,1,.72);hole.add(core);
+const discMat=new THREE.MeshBasicMaterial({color:0xff9858,side:THREE.DoubleSide,transparent:true,opacity:.9});const disc=new THREE.Mesh(new THREE.TorusGeometry(13,2.1,24,180),discMat);disc.rotation.x=1.28;disc.scale.set(1.35,.48,1);hole.add(disc);const inner=new THREE.Mesh(new THREE.TorusGeometry(10.4,.55,18,160),new THREE.MeshBasicMaterial({color:0xffe0ad,transparent:true,opacity:.95}));inner.rotation.copy(disc.rotation);inner.scale.copy(disc.scale);hole.add(inner);const halo=new THREE.Mesh(new THREE.TorusGeometry(9.5,.12,12,160),new THREE.MeshBasicMaterial({color:0x8bdcff,transparent:true,opacity:.6}));halo.rotation.copy(disc.rotation);halo.scale.copy(disc.scale);hole.add(halo);const glow=new THREE.PointLight(0xff9a60,170,150);glow.position.copy(hole.position);scene.add(glow);
+const stars=[];for(let i=0;i<1700;i++){const a=Math.random()*Math.PI*2,r=110+Math.random()*100;stars.push(Math.cos(a)*r,(Math.random()-.5)*100,Math.sin(a)*r-45)}const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(stars,3));const starfield=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.55,transparent:true,opacity:.85}));scene.add(starfield);
+const planet=new THREE.Mesh(new THREE.SphereGeometry(10,48,40),new THREE.MeshStandardMaterial({color:0xb77d76,roughness:1}));planet.position.set(65,48,-145);scene.add(planet);
+// animals: simple friendly voxel sheep and cows
+const animals=[];function animal(x,z,cow=false){const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(1.5,.9,.8),mat(cow?0xeee9db:0xf1f0e6));body.position.y=.95;g.add(body);const head=new THREE.Mesh(new THREE.BoxGeometry(.55,.58,.55),mat(cow?0xeee9db:0xf5eee0));head.position.set(.78,1.18,0);g.add(head);for(const dx of [-.45,.45])for(const dz of [-.24,.24]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.18,.7,.18),mat(0x55483b));leg.position.set(dx,.35,dz);g.add(leg)}if(cow){const patch=new THREE.Mesh(new THREE.BoxGeometry(.5,.6,.83),mat(0x393a39));patch.position.set(-.2,1.05,0);g.add(patch)}g.position.set(x,0,z);scene.add(g);animals.push({g,phase:Math.random()*7,origin:new THREE.Vector3(x,0,z)})}
+animal(-7,7);animal(4,15);animal(34,-8,true);animal(-29,-28,true);animal(17,-37);
+// collectibles
+const shardMat=new THREE.MeshStandardMaterial({color:0x7de8f2,emissive:0x1a9eb5,emissiveIntensity:2,metalness:.2,roughness:.2});const shards=[];for(let i=0;i<5;i++){const s=new THREE.Mesh(new THREE.OctahedronGeometry(.8,1),shardMat);const a=i/5*Math.PI*2;s.position.set(Math.cos(a)*23,1.5,Math.sin(a)*23-16);s.castShadow=true;scene.add(s);shards.push(s)}
+// player and input
+const player=new THREE.Vector3(0,1.8,16);let yaw=0,pitch=0,vertical=0,grounded=true,started=false,health=100,energy=100,found=0,selected=1,day=0;const keys={};let saved={grass:24,wood:16,stone:16};const ray=new THREE.Raycaster();
+function select(n){selected=n;document.querySelectorAll('.slot').forEach(e=>e.classList.toggle('active',Number(e.dataset.slot)===n))}
+function updateInv(){document.getElementById('grassCount').textContent=saved.grass;document.getElementById('woodCount').textContent=saved.wood;document.getElementById('stoneCount').textContent=saved.stone}
+document.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(['1','2','3'].includes(e.key))select(Number(e.key));if(e.key.toLowerCase()==='p')save();if(e.key.toLowerCase()==='e')forage();if(e.code==='Space')jump()});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 function look(dx,dy){yaw-=dx*.0025;pitch=THREE.MathUtils.clamp(pitch-dy*.0025,-1.15,1.15)}
-document.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' ')e.preventDefault()});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-renderer.domElement.addEventListener('click',()=>{if(matchMedia('(pointer:fine)').matches&&!locked)renderer.domElement.requestPointerLock?.()});document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);document.addEventListener('mousemove',e=>{if(locked)look(e.movementX,e.movementY)});
-let tx=null,ty=null;renderer.domElement.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});renderer.domElement.addEventListener('touchmove',e=>{if(tx!==null){const t=e.touches[0];look(t.clientX-tx,t.clientY-ty);tx=t.clientX;ty=t.clientY}},{passive:true});
-document.querySelectorAll('#mobile button').forEach(b=>{const k=b.dataset.k;b.addEventListener('touchstart',e=>{e.preventDefault();keys[k]=true},{passive:false});b.addEventListener('touchend',()=>keys[k]=false);b.addEventListener('mousedown',()=>keys[k]=true);b.addEventListener('mouseup',()=>keys[k]=false)});
-function hop(){if(grounded){vertical=7;grounded=false}}document.getElementById('jump').addEventListener('click',hop);document.addEventListener('keydown',e=>{if(e.code==='Space')hop()});
-document.getElementById('enter').onclick=()=>{const el=document.getElementById('intro');el.style.opacity=0;setTimeout(()=>el.remove(),850);if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()};
-const clock=new THREE.Clock();let elapsed=0;
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;
-anomaly.rotation.y+=dt*.035;disc.rotation.z+=dt*.12;inner.rotation.z-=dt*.17;rim.rotation.y-=dt*.025;corona.intensity=175+Math.sin(elapsed*1.7)*22;
-spires.forEach(s=>{s.mesh.rotation.y+=dt*.18;s.mesh.position.y=s.base/2-.1+Math.sin(elapsed*1.4+s.phase)*.16});
-fragments.forEach(f=>{f.mesh.rotation.y+=dt*.7;f.mesh.rotation.x+=dt*.3;f.mesh.position.y=1.2+Math.sin(elapsed*1.6+f.phase)*.32;if(f.mesh.visible&&f.mesh.position.distanceTo(player)<2.2){f.mesh.visible=false;collected++;power=Math.min(100,power+8);document.querySelector('#objective').innerHTML='<b>MISSION UPDATE / '+collected+' OF 9</b>'+(collected===9?'All fragments recovered. The signal is yours.':'Recover the luminous fragments.')}})
+let locked=false;renderer.domElement.addEventListener('click',()=>{if(started&&matchMedia('(pointer:fine)').matches&&!locked)renderer.domElement.requestPointerLock?.()});document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);document.addEventListener('mousemove',e=>{if(locked)look(e.movementX,e.movementY)});
+let lastTouch=null;renderer.domElement.addEventListener('touchstart',e=>{if(e.target.closest('button'))return;lastTouch={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});renderer.domElement.addEventListener('touchmove',e=>{if(lastTouch){const t=e.touches[0];look(t.clientX-lastTouch.x,t.clientY-lastTouch.y);lastTouch={x:t.clientX,y:t.clientY}}},{passive:true});
+document.querySelectorAll('#pad button[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('touchstart',e=>{e.preventDefault();keys[k]=true},{passive:false});b.addEventListener('touchend',()=>keys[k]=false);b.addEventListener('touchcancel',()=>keys[k]=false);b.addEventListener('mousedown',()=>keys[k]=true);b.addEventListener('mouseup',()=>keys[k]=false)});
+function jump(){if(grounded){vertical=7.2;grounded=false}}document.getElementById('jump').onclick=jump;
+function targetBlock(){ray.setFromCamera(new THREE.Vector2(0,0),camera);return ray.intersectObjects(blockGroup.children,false)[0]}
+function mine(){const hit=targetBlock();if(!hit||hit.distance>6)return;const o=hit.object,type=o.userData.type;if(type in saved)saved[type]=Math.min(99,saved[type]+1);blockGroup.remove(o);const i=blocks.indexOf(o);if(i>=0)blocks.splice(i,1);updateInv()}
+function place(){const hit=targetBlock();if(!hit||hit.distance>6)return;const type=['grass','wood','stone'][selected-1];if(saved[type]<=0)return;const p=hit.object.position.clone().add(hit.face.normal);if(p.distanceTo(player)<1.4)return;addBlock(Math.round(p.x),Math.round(p.y),Math.round(p.z),type);saved[type]--;updateInv()}
+document.addEventListener('mousedown',e=>{if(!started||!locked)return;if(e.button===0)mine();if(e.button===2)place()});document.addEventListener('contextmenu',e=>e.preventDefault());document.getElementById('mine').onclick=mine;document.getElementById('place').onclick=place;
+function forage(){energy=Math.min(100,energy+18);health=Math.min(100,health+4)}
+document.getElementById('forage').onclick=forage;
+function save(){const data={x:player.x,y:player.y,z:player.z,yaw,pitch,health,energy,saved,found,day};localStorage.setItem('worldscope-save',JSON.stringify(data));const g=document.getElementById('goal');g.textContent='World saved on this device. Keep exploring!'}
+function load(){try{const d=JSON.parse(localStorage.getItem('worldscope-save'));if(d){player.set(d.x,d.y,d.z);yaw=d.yaw||0;pitch=d.pitch||0;health=d.health??100;energy=d.energy??100;saved=d.saved||saved;found=d.found||0;day=d.day||0;shards.forEach((s,i)=>s.visible=i>=found);updateInv()}}catch(e){}}
+load();document.getElementById('start').onclick=()=>{started=true;const el=document.getElementById('intro');el.style.opacity=0;setTimeout(()=>el.remove(),750);if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()};
+const clock=new THREE.Clock();let elapsed=0,saveTimer=0;
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);elapsed+=dt;saveTimer+=dt;hole.rotation.y+=dt*.025;disc.rotation.z+=dt*.13;inner.rotation.z-=dt*.18;glow.intensity=165+Math.sin(elapsed*1.8)*25;shards.forEach((s,i)=>{if(s.visible){s.rotation.y+=dt*.8;s.position.y=1.5+Math.sin(elapsed*2+i)*.28;if(s.position.distanceTo(player)<2.5){s.visible=false;found++;energy=Math.min(100,energy+12);document.getElementById('goal').textContent=found>=5?'All 5 fragments recovered! You found the lost-world signal.':'Star fragments recovered: '+found+'/5'}}});
+animals.forEach(a=>{a.g.position.x=a.origin.x+Math.sin(elapsed*.35+a.phase)*1.8;a.g.position.z=a.origin.z+Math.cos(elapsed*.3+a.phase)*1.8;a.g.rotation.y=Math.sin(elapsed*.3+a.phase)*.35});
 const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),move=new THREE.Vector3();if(keys.w||keys.arrowup)move.add(forward);if(keys.s||keys.arrowdown)move.sub(forward);if(keys.d||keys.arrowright)move.add(right);if(keys.a||keys.arrowleft)move.sub(right);
-if(move.lengthSq()){move.normalize().multiplyScalar((keys.shift?10:5.4)*dt);player.x+=move.x;player.z+=move.z;player.x=THREE.MathUtils.clamp(player.x,-85,85);player.z=THREE.MathUtils.clamp(player.z,-105,55);power=Math.max(0,power-dt*(keys.shift?1.8:.25))}else power=Math.min(100,power+dt*.45);
+if(move.lengthSq()){move.normalize();const speed=keys.shift?8.5:5.2;player.addScaledVector(move,speed*dt);energy=Math.max(0,energy-dt*(keys.shift?1.3:.18))}else energy=Math.min(100,energy+dt*.35);
+player.x=THREE.MathUtils.clamp(player.x,-105,105);player.z=THREE.MathUtils.clamp(player.z,-105,105);
 vertical-=18*dt;player.y+=vertical*dt;if(player.y<1.8){player.y=1.8;vertical=0;grounded=true}
 camera.position.copy(player);camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);
-document.getElementById('time').textContent='04:'+String(Math.floor((elapsed*3)%60)).padStart(2,'0');document.getElementById('power').textContent=Math.round(power);document.getElementById('powerbar').style.width=power+'%';
-renderer.render(scene,camera)}
+day=(day+dt*.012)%1;const daylight=.35+.65*(.5+.5*Math.sin(day*Math.PI*2));sun.intensity=.45+1.8*daylight;hemi.intensity=.65+.8*daylight;scene.background.setHSL(.56,.42,.12+.42*daylight);scene.fog.color.copy(scene.background);starfield.visible=daylight<.42;sun.position.set(Math.cos(day*Math.PI*2)*60,25+Math.sin(day*Math.PI*2)*45,28);
+document.getElementById('hpv').textContent=Math.round(health);document.getElementById('ev').textContent=Math.round(energy);document.getElementById('hpbar').style.width=health+'%';document.getElementById('ebar').style.width=energy+'%';document.getElementById('clock').textContent='DAY 01 • '+String(Math.floor(day*24)).padStart(2,'0')+':'+String(Math.floor(day*1440%60)).padStart(2,'0');
+if(saveTimer>15){saveTimer=0;save()}renderer.render(scene,camera)}
 animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 </script>
-</body>
-</html>
+</body></html>
