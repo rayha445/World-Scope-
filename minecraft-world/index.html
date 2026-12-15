@@ -114,7 +114,7 @@ makeVoxelInstances(snowCells,new THREE.BoxGeometry(2.84,.2,2.84),snowCapMat,[0xf
 const clouds=[];const cloudMat=mat(0xf0f7ff);
 for(let i=0;i<15;i++){
  const cloud=new THREE.Group(),puffs=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),cloudMat,7),dummy=new THREE.Object3D();
- for(let j=0;j<7;j++){const width=3.2+(j%3)*1.2;height=1.1+(j%2)*.35;dummy.position.set((j-3)*2.15,(j%3)*.18,(j%2)*.75);dummy.scale.set(width,height,2.8+(j%2)*.5);dummy.updateMatrix();puffs.setMatrixAt(j,dummy.matrix)}
+ for(let j=0;j<7;j++){const width=3.2+(j%3)*1.2,height=1.1+(j%2)*.35;dummy.position.set((j-3)*2.15,(j%3)*.18,(j%2)*.75);dummy.scale.set(width,height,2.8+(j%2)*.5);dummy.updateMatrix();puffs.setMatrixAt(j,dummy.matrix)}
  puffs.instanceMatrix.needsUpdate=true;cloud.add(puffs);
  cloud.position.set((Math.random()-.5)*210,30+Math.random()*22,-105+Math.random()*165);
  cloud.userData.speed=.45+Math.random()*.55;scene.add(cloud);clouds.push(cloud);
