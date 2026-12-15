@@ -74,7 +74,6 @@ body{background:#071426}
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
-import { Client } from 'https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c8df);scene.fog=new THREE.Fog(0x91c8df,95,235);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,350);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;document.body.appendChild(renderer.domElement);
@@ -231,6 +230,7 @@ async function generateHFAssset(){
  if(aiBusy)return;const prompt=document.getElementById('aiPrompt').value.trim();if(!prompt){aiStatus.textContent='Write an object description first.';return;}
  aiBusy=true;const btn=document.getElementById('aiGenerate');btn.disabled=true;btn.textContent='GENERATING…';aiStatus.textContent='Connecting to Hugging Face Shap-E. This can take a few minutes…';
  try{
+  const { Client } = await import('https://cdn.jsdelivr.net/npm/@gradio/client/+esm');
   const app=await Client.connect('hysts/Shap-E');
   const result=await app.predict('/text-to-3d',[prompt,0,15,64]);
   const item=result?.data?.[0];let assetUrl=typeof item==='string'&&(item.startsWith('http://')||item.startsWith('https://'))?item:(item?.url||item?.path||null);
