@@ -27,6 +27,7 @@ Open this folder with a local static web server, then visit `index.html`. The Th
 - **1 / 2 / 3**: select Grass, Wood or Stone
 - **Shift**: run
 - **P**: save the world now
+- **E**: forage to restore energy and a little health
 - **Autosave**: every 10 seconds in the same browser/device
 - **Mobile**: direction pad and drag to look; use the pickaxe and plus buttons to mine/place
 
