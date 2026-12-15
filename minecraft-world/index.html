@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>WORLD SCOPE — Black Hole Lost World</title>
+<title>WORLD SCOPE — Voxel Overworld</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111a;color:#eef8ff;font-family:Inter,system-ui,Arial}canvas{display:block}
 #hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 8px #001}#brand{position:absolute;top:18px;left:20px;font-weight:900;letter-spacing:.17em;font-size:18px}#brand span{color:#ffc078}#sub{font-size:8px;letter-spacing:.3em;color:#a9c9d6;margin-top:4px}
@@ -47,7 +47,7 @@ body{background:#071426}
 </head>
 <body>
 <div id="hud">
- <div id="brand">WORLD <span>SCOPE</span><div id="sub">AURORA VALLEY • BEYOND THE EVENT HORIZON</div></div>
+ <div id="brand">WORLD <span>SCOPE</span><div id="sub">VOXEL OVERWORLD • BLACK HOLE FRONTIER</div></div>
  <div id="mission"><b>WORLD OBJECTIVE</b><span id="goal">Explore the valley. Collect 5 star fragments.</span></div>
  <div id="stats">HEALTH <span id="hpv">100</span><div class="meter" id="health"><i id="hpbar"></i></div>ENERGY <span id="ev">100</span><div class="meter"><i id="ebar"></i></div><span id="clock">DAY 01 • 08:00</span></div>
  <div id="cross"></div>
@@ -56,7 +56,7 @@ body{background:#071426}
  <div id="pad"><button class="empty"></button><button data-key="w">▲</button><button class="empty"></button><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
  <div id="buttons"><button id="jump">JUMP</button><button id="mine">MINE</button><button id="place">PLACE</button><button id="forage">FORAGE</button></div>
 </div>
-<div id="intro"><div class="panel"><div class="eyebrow">THE VOXEL OVERWORLD</div><h1>WORLD<br><span>SCOPE</span></h1><p>Wander through an enchanted alpine valley beneath drifting auroras. Discover a storybook European village, emerald forests, glassy lakes and a colossal black hole glowing beyond the mountains. Build, explore and uncover the lost-world signal.</p><button id="start">ENTER THE WORLD</button><p style="font-size:9px;letter-spacing:.12em;margin-top:16px">DESKTOP: WASD + MOUSE • MOBILE: TOUCH PAD + ACTIONS</p></div></div>
+<div id="intro"><div class="panel"><div class="eyebrow">THE VOXEL OVERWORLD</div><h1>WORLD<br><span>SCOPE</span></h1><p>Explore a block-built Overworld with pixel grass, stepped green mountains, cubic clouds and a European-inspired village. Roaming animals, forests, a square lake and a colossal black hole beyond the peaks make every direction worth exploring. Mine, build and collect the five lost-world fragments.</p><button id="start">ENTER THE WORLD</button><p style="font-size:9px;letter-spacing:.12em;margin-top:16px">DESKTOP: WASD + MOUSE • MOBILE: TOUCH PAD + ACTIONS</p></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c8df);scene.fog=new THREE.Fog(0x91c8df,95,235);
