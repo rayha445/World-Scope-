@@ -1,7 +1,6 @@
-name: Build Blender scene and deploy interactive 3D viewer
+name: Build Blender scene and deploy interactive 3D viewer (manual)
+
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -10,8 +9,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
