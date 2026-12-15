@@ -12,6 +12,9 @@ A browser-based, Minecraft-inspired 3D open-world demo built with HTML, CSS, Jav
 - Mine blocks to collect materials; place blocks using the selected inventory slot
 - Mobile direction pad, touch-look, mine and place buttons
 - Reflective pond landmark
+- Friendly roaming voxel sheep and cows
+- Health and energy meters with a lightweight survival loop
+- Automatic browser-local world saving for player position, inventory, mined blocks and placed blocks (press **P** to save manually)
 
 ## Run locally
 Open this folder with a local static web server, then visit `index.html`. The Three.js module is loaded from jsDelivr, so an internet connection is required.
@@ -23,6 +26,8 @@ Open this folder with a local static web server, then visit `index.html`. The Th
 - **Right click**: place the selected block (uses one inventory item)
 - **1 / 2 / 3**: select Grass, Wood or Stone
 - **Shift**: run
+- **P**: save the world now
+- **Autosave**: every 10 seconds in the same browser/device
 - **Mobile**: direction pad and drag to look; use the pickaxe and plus buttons to mine/place
 
 ## Publish with GitHub Pages
@@ -34,4 +39,4 @@ One-time setup:
 3. Open the **Actions** tab and check the **Deploy Minecraft World Demo** workflow.
 4. After a successful run, the site will be available at `https://rayha445.github.io/World-Scope-/`.
 
-This is a small playable prototype, not a full Minecraft clone. Advanced crafting, survival mechanics, world saving and multiplayer are not included yet.
+This is a playable browser-game prototype, not a full Minecraft clone. It includes a lightweight survival loop and local autosave, but not multiplayer or advanced crafting. Saved progress stays in the same browser and device.
