@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -41,6 +41,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: minecraft-world
+          name: world-scope-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: world-scope-pages-${{ github.run_id }}-${{ github.run_attempt }}
