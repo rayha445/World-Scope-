@@ -34,4 +34,4 @@ One-time setup:
 3. Open the **Actions** tab and check the **Deploy Minecraft World Demo** workflow.
 4. After a successful run, the site will be available at `https://rayha445.github.io/World-Scope-/`.
 
-This is a small playable prototype, not a full Minecraft clone: it does not yet include block mining/placing, inventory, saving, or multiplayer.
+This is a small playable prototype, not a full Minecraft clone. Advanced crafting, survival mechanics, world saving and multiplayer are not included yet.
