@@ -26,6 +26,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate demo JavaScript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("minecraft-world/index.html").read_text()
+          script = html.split('<script type="module">', 1)[1].split('</script>', 1)[0]
+          Path('/tmp/minecraft-demo.js').write_text(script)
+          PY
+          node --check /tmp/minecraft-demo.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload website
