@@ -13,9 +13,12 @@
 .panel{width:min(90vw,440px);padding:30px;border:1px solid #ffffff35;border-radius:24px;background:#0a1b28d9;box-shadow:0 20px 80px #0008;text-align:center}.panel .eyebrow{font-size:10px;letter-spacing:.3em;color:#8de1c1}.panel h1{font-size:clamp(27px,7vw,42px);line-height:1.05;margin:12px 0}.panel p{color:#c2d3d6;font-size:13px;line-height:1.6}.panel button{border:0;border-radius:30px;padding:14px 28px;background:linear-gradient(120deg,#8be3a9,#4ab9b5);font-weight:800;color:#06202a;font-size:14px;cursor:pointer;margin-top:8px}
 #mobile{position:absolute;bottom:75px;left:18px;display:none;gap:7px;pointer-events:auto}#mobile button{width:48px;height:48px;border-radius:14px;border:1px solid #ffffff55;background:#102b38bb;color:white;font-size:18px}
 #look{position:absolute;right:18px;bottom:80px;color:#ffffffa8;font-size:10px;display:none}
-#hotbar{position:absolute;left:50%;bottom:68px;transform:translateX(-50%);display:flex;gap:7px;pointer-events:auto}\n.slot small{font-size:10px;color:#c7f2dd}.slot{min-width:48px;height:52px}\n#touchActions{position:absolute;right:18px;bottom:135px;display:none;gap:8px;pointer-events:auto}#touchActions button{width:52px;height:48px;border:1px solid #ffffff66;border-radius:12px;background:#102b38cc;color:white;font-size:20px}\n@media(pointer:coarse){#touchActions{display:flex}#hotbar{bottom:18px;left:50%;transform:translateX(-50%)}#hint{display:none}#mobile{bottom:82px}}
+#hotbar{position:absolute;left:50%;bottom:68px;transform:translateX(-50%);display:flex;gap:7px;pointer-events:auto}
+.slot small{font-size:10px;color:#c7f2dd}.slot{min-width:48px;height:52px}
+#touchActions{position:absolute;right:18px;bottom:135px;display:none;gap:8px;pointer-events:auto}#touchActions button{width:52px;height:48px;border:1px solid #ffffff66;border-radius:12px;background:#102b38cc;color:white;font-size:20px}
+@media(pointer:coarse){#touchActions{display:flex}#hotbar{bottom:18px;left:50%;transform:translateX(-50%)}#hint{display:none}#mobile{bottom:82px}}
 .slot{width:44px;height:44px;border:1px solid #ffffff66;border-radius:9px;background:#0b1c28cc;color:white;font-weight:800;display:grid;place-items:center;font-size:11px;box-shadow:0 4px 15px #0005}.slot.active{outline:2px solid #8de1c1;background:#24534dcc}.slot span{font-size:18px;line-height:1}
-@media(pointer:coarse){#mobile{display:flex}#look{display:block}#hint{bottom:18px;font-size:10px}}
+@media(pointer:coarse){#mobile{display:flex}#look{display:block}#hint{bottom:18px;font-size:10px}}\n.slot{width:54px;height:54px;min-width:54px;gap:2px}.slot small{font-size:9px;white-space:nowrap}.slot span{font-size:17px}
 </style>
 </head>
 <body>
@@ -58,6 +61,12 @@ for(let i=0;i<5;i++)block(-4.5-i*.5,.2,-6.5,.25,.4,.25,stone);
 house();
 // path stepping stones
 for(let i=0;i<12;i++)block((Math.random()-.5)*1.2,.02,-13-i*1.6,1.5,.12,1.1,stone);
+// A small reflective pond gives the valley another landmark.
+const pond=new THREE.Mesh(new THREE.CircleGeometry(8,48),new THREE.MeshStandardMaterial({color:0x328ca4,roughness:.18,metalness:.18,transparent:true,opacity:.88}));
+pond.rotation.x=-Math.PI/2;pond.position.set(-23,.015,-13);scene.add(pond);
+const pondShimmer=new THREE.Mesh(new THREE.CircleGeometry(5.5,40),new THREE.MeshBasicMaterial({color:0x83d9e8,transparent:true,opacity:.12}));
+pondShimmer.rotation.x=-Math.PI/2;pondShimmer.position.set(-23,.035,-13);scene.add(pondShimmer);
+for(let i=0;i<24;i++){let a=i/24*Math.PI*2;block(-23+Math.cos(a)*8.2,.18,-13+Math.sin(a)*8.2,.65,.35,.65,stone)}
 // flowers
 for(let i=0;i<65;i++){let x=(Math.random()-.5)*36,z=(Math.random()-.5)*45;if(Math.abs(x)<5&&z<0&&z>-20)continue;let f=new THREE.Mesh(new THREE.BoxGeometry(.22,.22,.22),mat([0xffd56b,0xf4a7c6,0xffffff,0x9ab7ff][i%4]));f.position.set(x,.18,z);scene.add(f)}
 // lights
@@ -111,7 +120,7 @@ function animate(){requestAnimationFrame(animate);let dt=Math.min(clockDelta.get
 let angle=(worldTime/24)*Math.PI*2-Math.PI/2;let daylight=Math.max(0,Math.sin(angle));let sunset=Math.max(0,1-Math.abs(daylight-.25)*3.2);let night=1-daylight;
 let sky=daylight>.2?mix(skySunset,skyDay,Math.min(1,(daylight-.2)*1.5)):mix(skyNight,skySunset,Math.max(0,daylight*3));
 scene.background.copy(sky);scene.fog.color.copy(sky);sun.intensity=.12+daylight*2.3;hemi.intensity=.25+daylight*1.1;sun.color.set(daylight>.25?0xffedcf:0x829bdc);stars.material.opacity=Math.min(1,night*1.6);sunOrb.position.set(Math.cos(angle)*48,Math.sin(angle)*38,-48);moonOrb.position.set(-Math.cos(angle)*42,-Math.sin(angle)*34,-55);sunOrb.visible=daylight>.05;moonOrb.visible=night>.15;
-pondShimmer.material.opacity=.08+Math.sin(performance.now()*.001)*.05;hole.rotation.y+=dt*.045;hole.children[1].rotation.z+=dt*.14;hole.children[2].rotation.z-=dt*.1;glow.intensity=night*35+daylight*5;
+pondShimmer.material.opacity=.08+Math.sin(performance.now()*.001)*.05;pondShimmer.material.opacity=.08+Math.sin(performance.now()*.001)*.05;hole.rotation.y+=dt*.045;hole.children[1].rotation.z+=dt*.14;hole.children[2].rotation.z-=dt*.1;glow.intensity=night*35+daylight*5;
 let h=Math.floor(worldTime),m=Math.floor((worldTime-h)*60);clock.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');phase.textContent=daylight>.65?'DAYTIME':daylight>.12?'GOLDEN HOUR':'NIGHT';
 let forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let move=new THREE.Vector3();if(keys.w||keys.arrowup)move.add(forward);if(keys.s||keys.arrowdown)move.sub(forward);if(keys.d||keys.arrowright)move.add(right);if(keys.a||keys.arrowleft)move.sub(right);if(move.lengthSq()){move.normalize().multiplyScalar(keys.shift?.19:.105);const nx=THREE.MathUtils.clamp(player.x+move.x,-65,65),nz=THREE.MathUtils.clamp(player.z+move.z,-65,65);if(!blockedAt(nx,player.z))player.x=nx;if(!blockedAt(player.x,nz))player.z=nz;}
 camera.position.copy(player);camera.position.y=2.05;camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);
