@@ -73,7 +73,7 @@ body{background:#071426}
 <div id="intro"><div class="panel"><div class="eyebrow">THE VOXEL OVERWORLD</div><h1>WORLD<br><span>SCOPE</span></h1><p>Explore a block-built Overworld with pixel grass, stepped green mountains, cubic clouds and a European-inspired village. Roaming animals, forests, a square lake and a colossal black hole beyond the peaks make every direction worth exploring. Mine, build and collect the five lost-world fragments.</p><button id="start">ENTER THE WORLD</button><p style="font-size:9px;letter-spacing:.12em;margin-top:16px">DESKTOP: WASD + MOUSE • MOBILE: TOUCH PAD + ACTIONS</p></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+// GLTFLoader is loaded lazily inside the optional AI feature, never during game startup.
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c8df);scene.fog=new THREE.Fog(0x91c8df,95,235);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,350);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;document.body.appendChild(renderer.domElement);
@@ -237,6 +237,7 @@ async function generateHFAssset(){
   if(assetUrl&&!(assetUrl.startsWith('http://')||assetUrl.startsWith('https://')))assetUrl='https://hysts-shap-e.hf.space/gradio_api/file='+encodeURIComponent(assetUrl);
   if(!assetUrl)throw new Error('AI returned a model, but its file link was not available in the browser.');
   aiStatus.textContent='3D model generated. Loading into the world…';
+  const { GLTFLoader } = await import('https://esm.sh/three-stdlib@2.29.4?deps=three@0.160.0');
   new GLTFLoader().load(assetUrl,gltf=>{
    if(aiModel)scene.remove(aiModel);
    aiModel=gltf.scene;aiModel.scale.setScalar(2.2);aiModel.position.copy(player).add(new THREE.Vector3(2,0,-4));aiModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
