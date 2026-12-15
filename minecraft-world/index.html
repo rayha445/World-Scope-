@@ -71,7 +71,9 @@ body{background:#071426}
 </div>
 \n<div id="intro"><div class="panel"><div class="eyebrow">THE VOXEL OVERWORLD</div><h1>WORLD<br><span>SCOPE</span></h1><p>Explore a block-built Overworld with pixel grass, stepped green mountains, cubic clouds and a European-inspired village. Roaming animals, forests, a square lake and a colossal black hole beyond the peaks make every direction worth exploring. Mine, build and collect the five lost-world fragments.</p><button id="start">ENTER THE WORLD</button><p style="font-size:9px;letter-spacing:.12em;margin-top:16px">DESKTOP: WASD + MOUSE • MOBILE: TOUCH PAD + ACTIONS</p></div></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';\nimport { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';\nimport { Client } from 'https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import { Client } from 'https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c8df);scene.fog=new THREE.Fog(0x91c8df,95,235);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,350);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;document.body.appendChild(renderer.domElement);
