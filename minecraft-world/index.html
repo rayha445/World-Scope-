@@ -70,6 +70,19 @@ pondShimmer.rotation.x=-Math.PI/2;pondShimmer.position.set(-23,.035,-13);scene.a
 for(let i=0;i<24;i++){let a=i/24*Math.PI*2;block(-23+Math.cos(a)*8.2,.18,-13+Math.sin(a)*8.2,.65,.35,.65,stone)}
 // flowers
 for(let i=0;i<65;i++){let x=(Math.random()-.5)*36,z=(Math.random()-.5)*45;if(Math.abs(x)<5&&z<0&&z>-20)continue;let f=new THREE.Mesh(new THREE.BoxGeometry(.22,.22,.22),mat([0xffd56b,0xf4a7c6,0xffffff,0x9ab7ff][i%4]));f.position.set(x,.18,z);scene.add(f)}
+// Friendly voxel animals roam the meadow.
+const animalMats={wool:mat(0xf0eee2),cow:mat(0xeee9df),black:mat(0x292b30),animalLeg:mat(0x51483e),muzzle:mat(0xc58c72)};
+const animals=[];
+function makeAnimal(x,z,type='sheep'){
+ const g=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(1.35,.82,.72),type==='sheep'?animalMats.wool:animalMats.cow);body.position.y=.95;g.add(body);
+ const head=new THREE.Mesh(new THREE.BoxGeometry(.48,.52,.5),type==='sheep'?animalMats.wool:animalMats.cow);head.position.set(.72,1.13,0);g.add(head);
+ if(type==='cow'){const patch=new THREE.Mesh(new THREE.BoxGeometry(.38,.25,.04),animalMats.black);patch.position.set(-.25,1.37,.37);g.add(patch)}
+ const muzzle=new THREE.Mesh(new THREE.BoxGeometry(.3,.2,.38),animalMats.muzzle);muzzle.position.set(.98,.96,0);g.add(muzzle);
+ for(const lx of [-.42,.42])for(const lz of [-.23,.23]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.18,.55,.18),animalMats.animalLeg);leg.position.set(lx,.35,lz);g.add(leg)}
+ g.position.set(x,0,z);g.userData={originX:x,originZ:z,phase:Math.random()*6.28,speed:.35+Math.random()*.25};scene.add(g);animals.push(g);
+}
+for(let i=0;i<9;i++)makeAnimal((Math.random()-.5)*42,(Math.random()-.5)*45,i%3===0?'cow':'sheep');
+
 // lights
 const hemi=new THREE.HemisphereLight(0xd7efff,0x476044,1.25);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffedc4,2.2);sun.position.set(-30,45,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;scene.add(sun);
@@ -111,6 +124,10 @@ document.getElementById('mineTouch').addEventListener('click',mineBlock);
 document.getElementById('placeTouch').addEventListener('click',placeBlock);
 refreshInventory();
 
+// Precompute block collision bounds once; update them for blocks placed later.
+scene.updateMatrixWorld(true);for(const o of solidObjects)o.userData.bounds=new THREE.Box3().setFromObject(o);
+function blockedAt(x,z){const radius=.36;for(const o of solidObjects){if(!o.parent||!o.userData.solid)continue;const b=o.userData.bounds;if(!b)continue;if(b.max.y<=0||b.min.y>=1.8)continue;if(x+radius>b.min.x&&x-radius<b.max.x&&z+radius>b.min.z&&z-radius<b.max.z)return true}return false}
+let worldTime=8;const clock=document.getElementById('time'),phase=document.getElementById('phase');
 // Restore and autosave the player's world progress in this browser.
 const SAVE_KEY='black-hole-lost-world-v1';
 function saveWorld(){
@@ -135,10 +152,7 @@ function updateSurvivalUI(){
  document.getElementById('healthBar').style.width=health+'%';document.getElementById('foodBar').style.width=food+'%';
 }
 loadWorld();updateSurvivalUI();setInterval(saveWorld,10000);addEventListener('beforeunload',saveWorld);
-\n// Precompute block collision bounds once; update them for blocks placed later.
-scene.updateMatrixWorld(true);for(const o of solidObjects)o.userData.bounds=new THREE.Box3().setFromObject(o);
-function blockedAt(x,z){const radius=.36;for(const o of solidObjects){if(!o.parent||!o.userData.solid)continue;const b=o.userData.bounds;if(!b)continue;if(b.max.y<=0||b.min.y>=1.8)continue;if(x+radius>b.min.x&&x-radius<b.max.x&&z+radius>b.min.z&&z-radius<b.max.z)return true}return false}
-let worldTime=8;const clock=document.getElementById('time'),phase=document.getElementById('phase');
+
 const skyDay=new THREE.Color(0x91c9e8),skySunset=new THREE.Color(0xe99a70),skyNight=new THREE.Color(0x071326);
 const mix=(a,b,t)=>a.clone().lerp(b,t);
 const temp=new THREE.Color();
@@ -148,7 +162,7 @@ let sky=daylight>.2?mix(skySunset,skyDay,Math.min(1,(daylight-.2)*1.5)):mix(skyN
 scene.background.copy(sky);scene.fog.color.copy(sky);sun.intensity=.12+daylight*2.3;hemi.intensity=.25+daylight*1.1;sun.color.set(daylight>.25?0xffedcf:0x829bdc);stars.material.opacity=Math.min(1,night*1.6);sunOrb.position.set(Math.cos(angle)*48,Math.sin(angle)*38,-48);moonOrb.position.set(-Math.cos(angle)*42,-Math.sin(angle)*34,-55);sunOrb.visible=daylight>.05;moonOrb.visible=night>.15;
 pondShimmer.material.opacity=.08+Math.sin(performance.now()*.001)*.05;hole.rotation.y+=dt*.045;hole.children[1].rotation.z+=dt*.14;hole.children[2].rotation.z-=dt*.1;glow.intensity=night*35+daylight*5;
 let h=Math.floor(worldTime),m=Math.floor((worldTime-h)*60);clock.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');phase.textContent=daylight>.65?'DAYTIME':daylight>.12?'GOLDEN HOUR':'NIGHT';
-food=Math.max(0,food-dt*.055);if(food<=0)health=Math.max(0,health-dt*.12);else health=Math.min(100,health+dt*.015);updateSurvivalUI();\nfor(const a of animals){a.userData.phase+=dt*a.userData.speed*.22;a.position.x=a.userData.originX+Math.sin(a.userData.phase)*2.8;a.position.z=a.userData.originZ+Math.cos(a.userData.phase*.7)*2.2;a.rotation.y=Math.cos(a.userData.phase)*.35;}\nlet forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let move=new THREE.Vector3();if(keys.w||keys.arrowup)move.add(forward);if(keys.s||keys.arrowdown)move.sub(forward);if(keys.d||keys.arrowright)move.add(right);if(keys.a||keys.arrowleft)move.sub(right);if(move.lengthSq()){move.normalize().multiplyScalar(keys.shift?.19:.105);const nx=THREE.MathUtils.clamp(player.x+move.x,-65,65),nz=THREE.MathUtils.clamp(player.z+move.z,-65,65);if(!blockedAt(nx,player.z))player.x=nx;if(!blockedAt(player.x,nz))player.z=nz;}
+food=Math.max(0,food-dt*.055);if(food<=0)health=Math.max(0,health-dt*.12);else health=Math.min(100,health+dt*.015);updateSurvivalUI();\nfor(const a of animals){a.userData.phase+=dt*a.userData.speed*.22;a.position.x=a.userData.originX+Math.sin(a.userData.phase)*2.8;a.position.z=a.userData.originZ+Math.cos(a.userData.phase*.7)*2.2;a.rotation.y=Math.cos(a.userData.phase)*.35;}\nfood=Math.max(0,food-dt*.055);if(food<=0)health=Math.max(0,health-dt*.12);else health=Math.min(100,health+dt*.015);updateSurvivalUI();for(const a of animals){a.userData.phase+=dt*a.userData.speed*.22;a.position.x=a.userData.originX+Math.sin(a.userData.phase)*2.8;a.position.z=a.userData.originZ+Math.cos(a.userData.phase*.7)*2.2;a.rotation.y=Math.cos(a.userData.phase)*.35;}let forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let move=new THREE.Vector3();if(keys.w||keys.arrowup)move.add(forward);if(keys.s||keys.arrowdown)move.sub(forward);if(keys.d||keys.arrowright)move.add(right);if(keys.a||keys.arrowleft)move.sub(right);if(move.lengthSq()){move.normalize().multiplyScalar(keys.shift?.19:.105);const nx=THREE.MathUtils.clamp(player.x+move.x,-65,65),nz=THREE.MathUtils.clamp(player.z+move.z,-65,65);if(!blockedAt(nx,player.z))player.x=nx;if(!blockedAt(player.x,nz))player.z=nz;}
 camera.position.copy(player);camera.position.y=2.05;camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);
 renderer.render(scene,camera)}
 const clockDelta=new THREE.Clock();animate();
