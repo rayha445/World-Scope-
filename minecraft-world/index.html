@@ -17,11 +17,37 @@
 @media(pointer:coarse){#pad{display:grid}#help{display:none}#buttons{bottom:24px;right:12px;flex-direction:column}#buttons button{height:40px}#stats{top:12px;right:12px}#brand{top:12px;left:12px}#mission{top:67px;left:12px;max-width:190px;font-size:10px}#inventory{bottom:10px;left:50%;gap:3px}.slot{width:40px;height:42px;font-size:8px}.slot strong{font-size:14px}}
 #brand{font-size:20px;letter-spacing:.22em;text-shadow:0 0 22px #78d9c588}#sub{font-size:9px;color:#c1e5dc}#mission{border:1px solid #b7e6ce35;border-left:3px solid #f4be75;border-radius:0 10px 10px 0;background:linear-gradient(110deg,#071b22e8,#071b2288);box-shadow:0 10px 30px #0018;backdrop-filter:blur(9px)}#stats{padding:10px 12px;border:1px solid #b7e6ce35;border-radius:10px;background:#061a22a6;backdrop-filter:blur(9px)}.meter{height:6px;border:1px solid #ffffff18}#cross{filter:drop-shadow(0 0 5px #9ff)}.slot{border-color:#b9dfcf66;background:linear-gradient(145deg,#0c292be8,#10251fe8);box-shadow:0 5px 18px #0018;backdrop-filter:blur(8px)}.slot.active{border-color:#ffd08b;box-shadow:0 0 18px #ffbf6a66,inset 0 0 12px #ffcf7533}#buttons button,#pad button{background:linear-gradient(145deg,#153b3bdc,#091e2be8);border-color:#a9d8c788;box-shadow:0 5px 18px #0019;backdrop-filter:blur(8px);font-weight:800;letter-spacing:.04em}#buttons button:active,#pad button:active{background:#b5d9b8;color:#10231c;transform:scale(.96)}.panel{border-radius:18px;border-color:#b9e4cf88;box-shadow:0 25px 100px #000d,0 0 70px #5bc6a022}.panel h1{text-shadow:0 8px 34px #0008}.panel button{border-radius:30px;box-shadow:0 8px 28px #f1b66a44}.panel button:active{transform:scale(.98)}
 @media(max-width:600px){#brand{font-size:15px}#sub{font-size:7px}#mission{max-width:165px!important;font-size:9px!important;padding:8px 10px}#stats{font-size:8px;padding:7px 8px}.meter{width:95px}.slot{width:37px;height:40px}#pad{bottom:94px;left:10px;grid-template-columns:40px 40px 40px;gap:3px}#pad button{min-width:40px;height:38px}#buttons{bottom:18px;right:9px;gap:5px}#buttons button{min-width:43px;height:38px;font-size:10px}#inventory{bottom:8px}}
+
+/* WORLD SCOPE — Aurora Valley art direction */
+:root{--glass:rgba(7,22,36,.68);--line:rgba(190,235,255,.24);--gold:#ffd69a;--ice:#a6eaff}
+body{background:#071426}
+#brand{top:22px;left:24px;font-size:19px;letter-spacing:.25em;color:#f5fbff;text-shadow:0 3px 22px #4ac8ff88}
+#brand span{color:var(--gold)}
+#sub{letter-spacing:.34em;color:#b8e5f2}
+#mission,#stats{background:linear-gradient(135deg,rgba(8,26,45,.82),rgba(9,38,54,.48));border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 44px #00101f66,inset 0 1px #ffffff12;backdrop-filter:blur(16px)}
+#mission{border-left:3px solid var(--gold);padding:13px 15px;line-height:1.7}
+#mission b{color:var(--gold)}
+#stats{padding:12px 14px;color:#e2f5ff}
+.meter{background:#1b3347;border:1px solid #b9e7ff22}
+#health i{background:linear-gradient(90deg,#ff6b7b,#ffc0a0)}
+.meter i{background:linear-gradient(90deg,#50d8b5,#b9f2a1);box-shadow:0 0 12px #6de7c888}
+.slot{border:1px solid #b7e7ff55;border-radius:10px;background:linear-gradient(145deg,#0c263bdc,#071726e8);box-shadow:0 8px 24px #0007,inset 0 1px #fff2}
+.slot.active{border:2px solid #ffda9d;background:linear-gradient(145deg,#5b4932e8,#142d3de8);box-shadow:0 0 24px #ffd28a66}
+#buttons button,#pad button{border-radius:12px;border:1px solid #b7e7ff66;background:linear-gradient(145deg,#17415acc,#091d32ed);box-shadow:0 8px 22px #0007;color:#effaff}
+#intro{background:radial-gradient(ellipse at 50% 42%,#287a8b66 0%,#112e4be8 45%,#030a18f5 100%)}
+.panel{position:relative;overflow:hidden;border:1px solid #b8eaff66;border-radius:24px;background:linear-gradient(150deg,#102e48eF,#071421f2 72%);box-shadow:0 30px 110px #000d,0 0 90px #3dc8ff22}
+.panel:before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 50% 0%,#78dfff22,transparent 52%);pointer-events:none}
+.eyebrow{color:#a9e9f5;letter-spacing:.38em}
+.panel h1{font-size:clamp(42px,9vw,76px);letter-spacing:.11em;text-shadow:0 10px 45px #000b}
+.panel h1 span{color:#ffd59a}
+.panel p{color:#d0e8f2}
+.panel button{background:linear-gradient(110deg,#ffe0a9,#8fe6ed);color:#092033;border-radius:30px;padding:15px 29px;box-shadow:0 8px 34px #75dff055}
+@media(max-width:600px){#brand{top:12px;left:12px;font-size:14px}#mission{padding:8px 10px}#stats{padding:7px 9px}.panel{padding:27px 19px}}
 </style>
 </head>
 <body>
 <div id="hud">
- <div id="brand">WORLD <span>SCOPE</span><div id="sub">BLACK HOLE • LOST WORLD</div></div>
+ <div id="brand">WORLD <span>SCOPE</span><div id="sub">AURORA VALLEY • BEYOND THE EVENT HORIZON</div></div>
  <div id="mission"><b>WORLD OBJECTIVE</b><span id="goal">Explore the valley. Collect 5 star fragments.</span></div>
  <div id="stats">HEALTH <span id="hpv">100</span><div class="meter" id="health"><i id="hpbar"></i></div>ENERGY <span id="ev">100</span><div class="meter"><i id="ebar"></i></div><span id="clock">DAY 01 • 08:00</span></div>
  <div id="cross"></div>
@@ -30,7 +56,7 @@
  <div id="pad"><button class="empty"></button><button data-key="w">▲</button><button class="empty"></button><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
  <div id="buttons"><button id="jump">JUMP</button><button id="mine">MINE</button><button id="place">PLACE</button><button id="forage">FORAGE</button></div>
 </div>
-<div id="intro"><div class="panel"><div class="eyebrow">A VOXEL OPEN-WORLD ADVENTURE</div><h1>WORLD<br><span>SCOPE</span></h1><p>A peaceful green valley, charming European cottages, roaming animals — and a colossal black hole bending the sky. Explore, build, collect fragments and discover the lost world.</p><button id="start">ENTER THE WORLD</button><p style="font-size:9px;letter-spacing:.12em;margin-top:16px">DESKTOP: WASD + MOUSE • MOBILE: TOUCH PAD + ACTIONS</p></div></div>
+<div id="intro"><div class="panel"><div class="eyebrow">AN OPEN WORLD BEYOND THE STARS</div><h1>WORLD<br><span>SCOPE</span></h1><p>Wander through an enchanted alpine valley beneath drifting auroras. Discover a storybook European village, emerald forests, glassy lakes and a colossal black hole glowing beyond the mountains. Build, explore and uncover the lost-world signal.</p><button id="start">ENTER THE WORLD</button><p style="font-size:9px;letter-spacing:.12em;margin-top:16px">DESKTOP: WASD + MOUSE • MOBILE: TOUCH PAD + ACTIONS</p></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c8df);scene.fog=new THREE.Fog(0x91c8df,95,235);
@@ -56,6 +82,24 @@ for(let i=0;i<180;i++){const x=(Math.random()-.5)*105,z=(Math.random()-.5)*105;i
 const bladeGeo=new THREE.BoxGeometry(.075,.42,.075);const grassBlades=new THREE.InstancedMesh(bladeGeo,mat(0x82b95c),1150);const dummy=new THREE.Object3D();for(let i=0;i<1150;i++){const x=(Math.random()-.5)*112,z=(Math.random()-.5)*112;dummy.position.set(x,-.34+Math.random()*.03,z);dummy.rotation.set((Math.random()-.5)*.35,Math.random()*Math.PI,(Math.random()-.5)*.35);dummy.scale.setScalar(.55+Math.random()*.8);dummy.updateMatrix();grassBlades.setMatrixAt(i,dummy.matrix)}grassBlades.instanceMatrix.needsUpdate=true;scene.add(grassBlades);
 const hillMats=[mat(0x527e65),mat(0x648b70),mat(0x789879)];for(let i=0;i<25;i++){const a=i/25*Math.PI*2,r=104+Math.random()*25;const hill=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),hillMats[i%hillMats.length]);const w=18+Math.random()*24,h=9+Math.random()*17;hill.scale.set(w,h,13+Math.random()*15);hill.position.set(Math.cos(a)*r,-2.8+Math.random()*2,Math.sin(a)*r);hill.rotation.y=-a;hill.receiveShadow=true;scene.add(hill)}
 const clouds=[];const cloudMat=new THREE.MeshStandardMaterial({color:0xf5fbff,roughness:1,transparent:true,opacity:.82});for(let i=0;i<13;i++){const cloud=new THREE.Group();const x=(Math.random()-.5)*190,z=-100+Math.random()*155;for(let j=0;j<5;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),cloudMat);puff.scale.set(4+Math.random()*3,1.1+Math.random()*.8,2.3+Math.random()*2);puff.position.set((j-2)*3.2,Math.random()*1.1,Math.random()*2);cloud.add(puff)}cloud.position.set(x,27+Math.random()*20,z);cloud.userData.speed=.35+Math.random()*.5;scene.add(cloud);clouds.push(cloud)}
+
+// CINEMATIC BACKDROP: layered twilight sky, nebula haze and aurora ribbons
+const skyCanvas=document.createElement('canvas');skyCanvas.width=2048;skyCanvas.height=1024;
+const skyCtx=skyCanvas.getContext('2d');
+const skyGrad=skyCtx.createLinearGradient(0,0,0,1024);
+[[0,'#07152f'],[.22,'#173c61'],[.48,'#397e91'],[.68,'#e6a77e'],[1,'#233d52']].forEach(([p,col])=>skyGrad.addColorStop(p,col));
+skyCtx.fillStyle=skyGrad;skyCtx.fillRect(0,0,2048,1024);
+for(let i=0;i<85;i++){const x=Math.random()*2048,y=100+Math.random()*650,r=45+Math.random()*180;const g=skyCtx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,i%3===0?'rgba(105,226,222,.12)':'rgba(130,143,255,.10)');g.addColorStop(1,'rgba(20,35,90,0)');skyCtx.fillStyle=g;skyCtx.fillRect(x-r,y-r,r*2,r*2)}
+for(let i=0;i<850;i++){const x=Math.random()*2048,y=Math.random()*760;skyCtx.fillStyle='rgba(225,245,255,'+(Math.random()*.55+.12)+')';skyCtx.fillRect(x,y,Math.random()*2+.4,Math.random()*2+.4)}
+const skyTex=new THREE.CanvasTexture(skyCanvas);skyTex.colorSpace=THREE.SRGBColorSpace;
+const skyDome=new THREE.Mesh(new THREE.SphereGeometry(225,48,32),new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,depthWrite:false,fog:false}));
+skyDome.renderOrder=-10;scene.add(skyDome);
+// Soft aurora arcs, deliberately lightweight transparent ribbons
+const auroraGroup=new THREE.Group();scene.add(auroraGroup);
+for(let band=0;band<4;band++){const pts=[];for(let i=0;i<=90;i++){const t=i/90;pts.push(new THREE.Vector3(-105+t*210,47+Math.sin(t*Math.PI*2+band*.8)*8+band*2,-112-band*3))}const curve=new THREE.CatmullRomCurve3(pts);const ribbon=new THREE.Mesh(new THREE.TubeGeometry(curve,100,.22+band*.07,5,false),new THREE.MeshBasicMaterial({color:[0x68ffd0,0x65d9ff,0x9a8cff,0xb3ffd9][band],transparent:true,opacity:.18,depthWrite:false,blending:THREE.AdditiveBlending}));auroraGroup.add(ribbon)}
+// Distant floating rock islands with luminous undersides
+for(let i=0;i<7;i++){const island=new THREE.Group();const a=i/7*Math.PI*2,r=105+Math.random()*28;island.position.set(Math.cos(a)*r,17+Math.random()*24,-45+Math.sin(a)*r);const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(5+Math.random()*4,1),mat(0x354b5d));rock.scale.set(1.6,.48,1.2);rock.rotation.set(.2,Math.random()*3,.15);island.add(rock);const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(1.1,0),new THREE.MeshBasicMaterial({color:0x6be9f0,transparent:true,opacity:.75}));crystal.position.y=-2.3;island.add(crystal);scene.add(island)}
+
 // black hole with a bright photon ring, layered accretion bands and glowing dust
 const hole=new THREE.Group();hole.position.set(0,40,-88);scene.add(hole);const core=new THREE.Mesh(new THREE.SphereGeometry(9.1,72,56),new THREE.MeshBasicMaterial({color:0x010107}));core.scale.set(1,1,.72);hole.add(core);const photonRing=new THREE.Mesh(new THREE.TorusGeometry(9.7,.22,18,220),new THREE.MeshBasicMaterial({color:0xffefc5,transparent:true,opacity:.98}));photonRing.rotation.x=1.28;photonRing.scale.set(1.38,.5,1);hole.add(photonRing);
 const discMat=new THREE.MeshBasicMaterial({color:0xff8b47,side:THREE.DoubleSide,transparent:true,opacity:.88});const disc=new THREE.Mesh(new THREE.TorusGeometry(13,2.3,28,220),discMat);disc.rotation.x=1.28;disc.scale.set(1.48,.46,1);hole.add(disc);const inner=new THREE.Mesh(new THREE.TorusGeometry(10.8,.58,20,180),new THREE.MeshBasicMaterial({color:0xffe5b5,transparent:true,opacity:.98}));inner.rotation.copy(disc.rotation);inner.scale.copy(disc.scale);hole.add(inner);const outer=new THREE.Mesh(new THREE.TorusGeometry(17,.36,16,200),new THREE.MeshBasicMaterial({color:0xff7841,transparent:true,opacity:.5}));outer.rotation.copy(disc.rotation);outer.scale.copy(disc.scale);hole.add(outer);const halo=new THREE.Mesh(new THREE.TorusGeometry(9.9,.13,14,180),new THREE.MeshBasicMaterial({color:0x8bdcff,transparent:true,opacity:.78}));halo.rotation.copy(disc.rotation);halo.scale.copy(disc.scale);hole.add(halo);const lensing=new THREE.Mesh(new THREE.TorusGeometry(12.2,.09,10,180),new THREE.MeshBasicMaterial({color:0x7dc9ff,transparent:true,opacity:.36}));lensing.rotation.x=1.28;lensing.rotation.y=.28;lensing.scale.set(1.3,.53,1);hole.add(lensing);
