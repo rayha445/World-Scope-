@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Black Hole: Lost World</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111c;font-family:Inter,system-ui,Arial;color:#fff}canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}.brand{position:absolute;top:20px;left:22px;text-shadow:0 2px 14px #0008}.brand small{display:block;letter-spacing:.24em;color:#b9d8df;font-size:10px}.brand strong{font-size:clamp(18px,3vw,27px);letter-spacing:.04em}
+#clock{position:absolute;right:22px;top:20px;text-align:right;background:#07111c66;border:1px solid #ffffff24;border-radius:14px;padding:10px 14px;backdrop-filter:blur(12px);font-size:13px}#clock b{display:block;font-size:18px}
+#hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#07111c99;border:1px solid #ffffff30;border-radius:30px;padding:10px 17px;font-size:12px;color:#e1f0ec;white-space:nowrap;backdrop-filter:blur(10px)}
+#cross{position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%);border:1px solid #ffffff99;border-radius:50%}
+#start{pointer-events:auto;position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#06111b66,#06111bcc);backdrop-filter:blur(5px);transition:opacity .5s}
+.panel{width:min(90vw,440px);padding:30px;border:1px solid #ffffff35;border-radius:24px;background:#0a1b28d9;box-shadow:0 20px 80px #0008;text-align:center}.panel .eyebrow{font-size:10px;letter-spacing:.3em;color:#8de1c1}.panel h1{font-size:clamp(27px,7vw,42px);line-height:1.05;margin:12px 0}.panel p{color:#c2d3d6;font-size:13px;line-height:1.6}.panel button{border:0;border-radius:30px;padding:14px 28px;background:linear-gradient(120deg,#8be3a9,#4ab9b5);font-weight:800;color:#06202a;font-size:14px;cursor:pointer;margin-top:8px}
+#mobile{position:absolute;bottom:75px;left:18px;display:none;gap:7px;pointer-events:auto}#mobile button{width:48px;height:48px;border-radius:14px;border:1px solid #ffffff55;background:#102b38bb;color:white;font-size:18px}
+#look{position:absolute;right:18px;bottom:80px;color:#ffffffa8;font-size:10px;display:none}
+@media(pointer:coarse){#mobile{display:flex}#look{display:block}#hint{bottom:18px;font-size:10px}}
+</style>
+</head>
+<body>
+<div id="hud">
+ <div class="brand"><small>AN OPEN-WORLD EXPERIMENT</small><strong>BLACK HOLE <span style="color:#8de1c1">: LOST WORLD</span></strong></div>
+ <div id="clock"><span id="phase">DAYTIME</span><b id="time">08:00</b><span id="weather">A peaceful new world</span></div>
+ <div id="cross"></div><div id="hint">WASD / Arrow keys to move · Mouse to look · Shift to run</div>
+ <div id="mobile"><button data-key="w">▲</button><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><div id="look">Drag screen to look around</div>
+ <div id="start"><div class="panel"><div class="eyebrow">A LITTLE WORLD, A BIG MYSTERY</div><h1>BLACK HOLE<br><span style="color:#8de1c1">LOST WORLD</span></h1><p>Explore a green voxel valley, wander past a charming European cottage, and look up at the impossible black hole. The world moves from sunrise to starlight.</p><p>Desktop: WASD + mouse · Mobile: use the direction pad and drag to look.</p><button id="play">ENTER THE WORLD</button></div></div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x91c9e8);scene.fog=new THREE.Fog(0x91c9e8,45,145);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,300);camera.position.set(0,2.1,12);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
+const mat=(c,rough=1)=>new THREE.MeshStandardMaterial({color:c,roughness:rough});
+const grass=mat(0x5caa58),darkGrass=mat(0x397d45),trunk=mat(0x795039),leaf=mat(0x2e8a50),leaf2=mat(0x57a85a),stone=mat(0xb7b2a1),roof=mat(0x873f36),wall=mat(0xf0dfb8),wood=mat(0x68442e),glass=new THREE.MeshStandardMaterial({color:0x8ed4e8,roughness:.25,metalness:.1});
+const cube=new THREE.BoxGeometry(1,1,1);
+function block(x,y,z,sx,sy,sz,m){let o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+const ground=block(0,-.55,0,180,1,180,grass);
+for(let i=0;i<420;i++){let x=(Math.random()-.5)*130,z=(Math.random()-.5)*130;if(Math.abs(x)<11&&z<8&&z>-18)continue;let h=.4+Math.random()*1.7;block(x,-.05,z,.7+Math.random()*.8,h,.7+Math.random()*.8,Math.random()>.5?grass:darkGrass)}
+// rolling hills
+for(let i=0;i<28;i++){let x=(Math.random()-.5)*120,z=-35-Math.random()*55;let h=4+Math.random()*9;let hill=new THREE.Mesh(new THREE.ConeGeometry(9+Math.random()*8,h,5),i%2?darkGrass:grass);hill.position.set(x,h/2-1,z);hill.scale.z=1.5;hill.receiveShadow=true;scene.add(hill)}
+// blocky trees
+function tree(x,z,s=1){block(x,.8*s,z,.8*s,2*s,.8*s,trunk);let crown=block(x,2.5*s,z,3*s,2.5*s,3*s,leaf);crown.position.y=2.7*s;block(x-.7*s,2.25*s,z+.35*s,1.6*s,1.4*s,1.6*s,leaf2);block(x+.7*s,2.35*s,z-.35*s,1.6*s,1.5*s,1.6*s,leaf)}
+for(let i=0;i<90;i++){let a=Math.random()*Math.PI*2,r=15+Math.random()*48;tree(Math.cos(a)*r,Math.sin(a)*r,.75+Math.random()*.7)}
+// European cottage
+function house(){let x=0,z=-9;
+block(x,1.6,z,9,4.2,6,wall);block(x,3.8,z,9.8,.35,6.8,stone);
+// gabled roof made of two sloped slabs
+let r1=block(x-2.25,5,z,5.3,.45,7.3,roof);r1.rotation.z=-.58;
+let r2=block(x+2.25,5,z,5.3,.45,7.3,roof);r2.rotation.z=.58;
+block(x,5.9,z,1,1.4,6.9,roof);
+block(0,1.15,-5.92,1.35,2.3,.18,wood);block(0,1.15,-6.04,.82,1.5,.08,mat(0x9a6846));
+for(let side of [-1,1]){block(side*2.65,2.1,-6.08,1.05,1.25,.14,wood);block(side*2.65,2.1,-6.17,.78,.98,.08,glass);block(side*2.65,2.1,-6.22,.08,1.05,.05,wood);block(side*2.65,2.1,-6.23,.82,.07,.05,wood)}
+// chimney
+block(2.8,6.2,-10,1,2.5,1,stone);
+for(let i=0;i<5;i++)block(-4.5-i*.5,.2,-6.5,.25,.4,.25,stone);
+}
+house();
+// path stepping stones
+for(let i=0;i<12;i++)block((Math.random()-.5)*1.2,.02,-13-i*1.6,1.5,.12,1.1,stone);
+// flowers
+for(let i=0;i<65;i++){let x=(Math.random()-.5)*36,z=(Math.random()-.5)*45;if(Math.abs(x)<5&&z<0&&z>-20)continue;let f=new THREE.Mesh(new THREE.BoxGeometry(.22,.22,.22),mat([0xffd56b,0xf4a7c6,0xffffff,0x9ab7ff][i%4]));f.position.set(x,.18,z);scene.add(f)}
+// lights
+const hemi=new THREE.HemisphereLight(0xd7efff,0x476044,1.25);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffedc4,2.2);sun.position.set(-30,45,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;scene.add(sun);
+// black hole in sky: dark core + glowing accretion rings
+const hole=new THREE.Group();hole.position.set(0,28,-75);scene.add(hole);
+const core=new THREE.Mesh(new THREE.SphereGeometry(5.3,48,32),new THREE.MeshBasicMaterial({color:0x020208}));hole.add(core);
+const ringMat=new THREE.MeshBasicMaterial({color:0xffa34d,side:THREE.DoubleSide,transparent:true,opacity:.9});
+for(let j=0;j<3;j++){let ring=new THREE.Mesh(new THREE.TorusGeometry(7+j*.9,.22+j*.06,12,120),new THREE.MeshBasicMaterial({color:[0xffb35c,0xff6c3d,0x9c7cff][j],transparent:true,opacity:.8-j*.17}));ring.rotation.x=1.18+j*.09;ring.rotation.y=.2+j*.24;hole.add(ring)}
+const glow=new THREE.PointLight(0xff8844,35,55);glow.position.copy(hole.position);scene.add(glow);
+// stars
+const starGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<1200;i++){let x=(Math.random()-.5)*220,y=15+Math.random()*100,z=-30-Math.random()*140;starPos.push(x,y,z)}starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size:.32,transparent:true,opacity:0}));scene.add(stars);
+// sun and moon visual orbs
+const sunOrb=new THREE.Mesh(new THREE.SphereGeometry(2.3,24,16),new THREE.MeshBasicMaterial({color:0xffe4a0}));scene.add(sunOrb);
+const moonOrb=new THREE.Mesh(new THREE.SphereGeometry(1.5,24,16),new THREE.MeshBasicMaterial({color:0xdde8ff}));scene.add(moonOrb);
+// player controls
+let yaw=0,pitch=0,locked=false;const keys={};const player=new THREE.Vector3(0,2,12);
+function updateLook(dx,dy){yaw-=dx*.003;pitch=Math.max(-1.15,Math.min(1.15,pitch-dy*.003))}
+document.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown'].includes(e.key.toLowerCase()))e.preventDefault()});
+document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+renderer.domElement.addEventListener('click',()=>{if(document.pointerLockElement!==renderer.domElement&&matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()});
+document.addEventListener('pointerlockchange',()=>locked=document.pointerLockElement===renderer.domElement);
+document.addEventListener('mousemove',e=>{if(locked)updateLook(e.movementX,e.movementY)});
+let touchX=null,touchY=null;renderer.domElement.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;touchY=e.touches[0].clientY},{passive:true});renderer.domElement.addEventListener('touchmove',e=>{if(touchX!==null){let t=e.touches[0];updateLook(t.clientX-touchX,t.clientY-touchY);touchX=t.clientX;touchY=t.clientY}},{passive:true});
+document.querySelectorAll('#mobile button').forEach(b=>{let k=b.dataset.key;b.addEventListener('touchstart',e=>{e.preventDefault();keys[k]=true},{passive:false});b.addEventListener('touchend',()=>keys[k]=false);b.addEventListener('mousedown',()=>keys[k]=true);b.addEventListener('mouseup',()=>keys[k]=false)});
+document.getElementById('play').onclick=()=>{document.getElementById('start').style.opacity=0;setTimeout(()=>document.getElementById('start').remove(),500);if(matchMedia('(pointer:fine)').matches)renderer.domElement.requestPointerLock?.()};
+let worldTime=8;const clock=document.getElementById('time'),phase=document.getElementById('phase');
+const skyDay=new THREE.Color(0x91c9e8),skySunset=new THREE.Color(0xe99a70),skyNight=new THREE.Color(0x071326);
+const mix=(a,b,t)=>a.clone().lerp(b,t);
+const temp=new THREE.Color();
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clockDelta.getDelta(),.04);worldTime=(worldTime+dt*.11)%24;
+let angle=(worldTime/24)*Math.PI*2-Math.PI/2;let daylight=Math.max(0,Math.sin(angle));let sunset=Math.max(0,1-Math.abs(daylight-.25)*3.2);let night=1-daylight;
+let sky=daylight>.2?mix(skySunset,skyDay,Math.min(1,(daylight-.2)*1.5)):mix(skyNight,skySunset,Math.max(0,daylight*3));
+scene.background.copy(sky);scene.fog.color.copy(sky);sun.intensity=.12+daylight*2.3;hemi.intensity=.25+daylight*1.1;sun.color.set(daylight>.25?0xffedcf:0x829bdc);stars.material.opacity=Math.min(1,night*1.6);sunOrb.position.set(Math.cos(angle)*48,Math.sin(angle)*38,-48);moonOrb.position.set(-Math.cos(angle)*42,-Math.sin(angle)*34,-55);sunOrb.visible=daylight>.05;moonOrb.visible=night>.15;
+hole.rotation.y+=dt*.045;hole.children[1].rotation.z+=dt*.14;hole.children[2].rotation.z-=dt*.1;glow.intensity=night*35+daylight*5;
+let h=Math.floor(worldTime),m=Math.floor((worldTime-h)*60);clock.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');phase.textContent=daylight>.65?'DAYTIME':daylight>.12?'GOLDEN HOUR':'NIGHT';
+let forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let move=new THREE.Vector3();if(keys.w||keys.arrowup)move.add(forward);if(keys.s||keys.arrowdown)move.sub(forward);if(keys.d||keys.arrowright)move.add(right);if(keys.a||keys.arrowleft)move.sub(right);if(move.lengthSq())player.add(move.normalize().multiplyScalar((keys.shift?.19:.105)));
+player.x=THREE.MathUtils.clamp(player.x,-65,65);player.z=THREE.MathUtils.clamp(player.z,-65,65);
+camera.position.copy(player);camera.position.y=2.05;camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);
+renderer.render(scene,camera)}
+const clockDelta=new THREE.Clock();animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
