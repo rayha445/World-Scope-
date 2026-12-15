@@ -10,11 +10,22 @@ A browser-based, Minecraft-inspired 3D open-world demo built with HTML, CSS, Jav
 - First-person movement and mouse look
 - Mobile direction pad and touch-look support
 
-## Run
-Open `index.html` through a local static web server or publish this folder with GitHub Pages. The Three.js module is loaded from jsDelivr, so an internet connection is required.
+## Run locally
+Open this folder with a local static web server, then visit `index.html`. The Three.js module is loaded from jsDelivr, so an internet connection is required.
 
 ## Controls
 - **WASD / Arrow keys**: move
 - **Mouse**: look around (click the world to capture the mouse)
 - **Shift**: run
 - **Mobile**: use the direction pad and drag the screen to look
+
+## Publish with GitHub Pages
+A GitHub Actions workflow is included at `.github/workflows/deploy-minecraft-demo.yml`. It publishes this folder whenever files in `minecraft-world/` are pushed to `main`.
+
+One-time setup:
+1. Open the repository **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Open the **Actions** tab and check the **Deploy Minecraft World Demo** workflow.
+4. After a successful run, the site will be available at `https://rayha445.github.io/World-Scope-/`.
+
+This is a small playable prototype, not a full Minecraft clone: it does not yet include block mining/placing, inventory, saving, or multiplayer.
