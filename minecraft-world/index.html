@@ -232,7 +232,7 @@ async function generateHFAssset(){
  try{
   const app=await Client.connect('hysts/Shap-E');
   const result=await app.predict('/text-to-3d',[prompt,0,15,64]);
-  const item=result?.data?.[0];let assetUrl=typeof item==='string'&&/^https?:\\/\\//.test(item)?item:(item?.url||item?.path||null);
+  const item=result?.data?.[0];let assetUrl=typeof item==='string'&&(item.startsWith('http://')||item.startsWith('https://'))?item:(item?.url||item?.path||null);
   if(assetUrl&&!/^https?:\\/\\//.test(assetUrl))assetUrl='https://hysts-shap-e.hf.space/gradio_api/file='+encodeURIComponent(assetUrl);
   if(!assetUrl)throw new Error('AI returned a model, but its file link was not available in the browser.');
   aiStatus.textContent='3D model generated. Loading into the world…';
