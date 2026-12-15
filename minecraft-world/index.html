@@ -114,7 +114,7 @@ const raycaster=new THREE.Raycaster();raycaster.far=9;
 function refreshInventory(){inventory.forEach((n,i)=>{const el=document.getElementById('count'+i);if(el)el.textContent=n})}
 function chooseBlock(index){selectedBlock=index;document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('active',Number(s.dataset.slot)===index+1))}
 document.querySelectorAll('.slot').forEach(slot=>slot.addEventListener('click',()=>chooseBlock(Number(slot.dataset.slot)-1)));
-document.addEventListener('keydown',e=>{if(['1','2','3'].includes(e.key))chooseBlock(Number(e.key)-1);if(e.key.toLowerCase()==='p')saveWorld()});
+document.addEventListener('keydown',e=>{if(['1','2','3'].includes(e.key))chooseBlock(Number(e.key)-1);if(e.key.toLowerCase()==='p')saveWorld();if(e.key.toLowerCase()==='e'){food=Math.min(100,food+25);health=Math.min(100,health+4);updateSurvivalUI()}});
 function targetBlock(){raycaster.setFromCamera(new THREE.Vector2(0,0),camera);return raycaster.intersectObjects(scene.children,false).find(hit=>hit.object.userData.breakable)};
 function mineBlock(){if(document.getElementById('start'))return;const hit=targetBlock();if(!hit)return;const type=hit.object.userData.blockType??0;if(inventory[type]<64)inventory[type]++;if(hit.object.userData.solid)minedCoords.push([hit.object.position.x,hit.object.position.y,hit.object.position.z]);scene.remove(hit.object);const index=solidObjects.indexOf(hit.object);if(index>=0)solidObjects.splice(index,1);if(hit.object.geometry!==cube)hit.object.geometry.dispose();refreshInventory()}
 function placeBlock(){if(document.getElementById('start')||inventory[selectedBlock]<=0)return;const hit=targetBlock();if(!hit)return;const normal=hit.face.normal.clone().transformDirection(hit.object.matrixWorld);const p=hit.point.clone().addScaledVector(normal,.55);const pos=new THREE.Vector3(Math.round(p.x),Math.round(p.y),Math.round(p.z));if(pos.distanceTo(player)<1.4)return;const placed=new THREE.Mesh(cube,buildMaterials[selectedBlock]);placed.position.copy(pos);placed.castShadow=true;placed.receiveShadow=true;placed.userData.breakable=true;placed.userData.solid=true;placed.userData.blockType=selectedBlock;placedCoords.push([pos.x,pos.y,pos.z,selectedBlock]);scene.add(placed);placed.updateMatrixWorld(true);placed.userData.bounds=new THREE.Box3().setFromObject(placed);solidObjects.push(placed);inventory[selectedBlock]--;refreshInventory()}
@@ -139,7 +139,7 @@ function loadWorld(){
  if(Array.isArray(d.player)&&d.player.length===3)player.set(...d.player);
  yaw=Number(d.yaw)||0;pitch=Number(d.pitch)||0;
  if(Array.isArray(d.inventory)&&d.inventory.length===3)d.inventory.forEach((v,i)=>inventory[i]=Math.max(0,Math.min(64,Number(v)||0)));
- health=Math.max(0,Math.min(100,Number(d.health)||100));food=Math.max(0,Math.min(100,Number(d.food)||100));worldTime=Number.isFinite(d.worldTime)?d.worldTime:8;
+ health=Math.max(0,Math.min(100,Number.isFinite(Number(d.health))?Number(d.health):100));food=Math.max(0,Math.min(100,Number.isFinite(Number(d.food))?Number(d.food):100));worldTime=Number.isFinite(d.worldTime)?d.worldTime:8;
  minedCoords=Array.isArray(d.minedCoords)?d.minedCoords:[];
  placedCoords=Array.isArray(d.placedCoords)?d.placedCoords:[];
  for(const p of minedCoords){const o=solidObjects.find(o=>o.userData.breakable&&o.position.distanceTo(new THREE.Vector3(p[0],p[1],p[2]))<.02);if(o){scene.remove(o);const n=solidObjects.indexOf(o);if(n>=0)solidObjects.splice(n,1)}}
