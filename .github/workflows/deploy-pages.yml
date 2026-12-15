@@ -19,12 +19,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Install Blender
+      - name: Install Blender and NumPy
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender libegl1 libgl1 libegl-mesa0
+          sudo apt-get install -y blender python3-numpy libegl1 libgl1 libegl-mesa0
+      - name: Verify Blender exporter dependencies
+        run: |
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-expr "import numpy; print('NumPy available:', numpy.__version__)"
       - name: Generate Blender scene, render, and GLB
-        run: blender -b --python skyline.py
+        run: |
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python skyline.py
+          test -s world_scope_city.blend
+          test -s world_scope_city.png
+          test -s world_scope_city.glb
       - name: Prepare Pages site
         run: |
           mkdir -p site
