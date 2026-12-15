@@ -7,8 +7,11 @@ A browser-based, Minecraft-inspired 3D open-world demo built with HTML, CSS, Jav
 - European-inspired cottage with roof, windows, door and chimney
 - Giant black hole with animated glowing accretion rings
 - Continuous day, golden-hour and night cycle with stars, sun and moon
-- First-person movement and mouse look
-- Mobile direction pad and touch-look support
+- First-person movement, mouse look and basic solid-block collision
+- Three-slot inventory with Grass, Wood and Stone blocks
+- Mine blocks to collect materials; place blocks using the selected inventory slot
+- Mobile direction pad, touch-look, mine and place buttons
+- Reflective pond landmark
 
 ## Run locally
 Open this folder with a local static web server, then visit `index.html`. The Three.js module is loaded from jsDelivr, so an internet connection is required.
@@ -16,8 +19,11 @@ Open this folder with a local static web server, then visit `index.html`. The Th
 ## Controls
 - **WASD / Arrow keys**: move
 - **Mouse**: look around (click the world to capture the mouse)
+- **Left click**: mine a block and collect it
+- **Right click**: place the selected block (uses one inventory item)
+- **1 / 2 / 3**: select Grass, Wood or Stone
 - **Shift**: run
-- **Mobile**: use the direction pad and drag the screen to look
+- **Mobile**: direction pad and drag to look; use the pickaxe and plus buttons to mine/place
 
 ## Publish with GitHub Pages
 A GitHub Actions workflow is included at `.github/workflows/deploy-minecraft-demo.yml`. It publishes this folder whenever files in `minecraft-world/` are pushed to `main`.
