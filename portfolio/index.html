@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101311" />
+  <meta name="description" content="Rayhan's personal portfolio — science, technology, creative projects, and ideas in progress." />
+  <title>Rayhan — Curiosity in Motion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23c7f36a'/%3E%3Cpath d='M12 29V11h10c5 0 8 3 8 7 0 3-2 5-5 6l6 5h-8l-5-5h-1v5z' fill='%23101311'/%3E%3C/svg%3E" />
+  <style>
+    :root{--bg:#101311;--panel:#171c18;--panel-2:#1d241e;--ink:#f3f5ef;--muted:#a2aaa0;--line:rgba(237,244,229,.12);--lime:#c7f36a;--mint:#91d8bf;--orange:#ffad78;--display:"Space Grotesk",sans-serif;--body:"DM Sans",sans-serif;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:94px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}.grain{position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(16,19,17,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{font:700 21px var(--display);letter-spacing:-1.2px}.brand span{color:var(--lime)}.navlinks{display:flex;gap:30px;align-items:center}.navlinks a{font-size:13px;color:var(--muted);transition:color .2s}.navlinks a:hover,.navlinks a.active{color:var(--lime)}.nav-cta{padding:10px 16px;border:1px solid rgba(199,243,106,.45);border-radius:999px;color:var(--lime)!important}.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:42px;height:42px;font-size:20px}
+    .hero{padding:94px 0 86px;min-height:620px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:52px;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--lime);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.eyebrow:before{content:"";width:26px;height:1px;background:var(--lime)}h1,h2,h3,p{margin-top:0}.hero h1{font:600 clamp(48px,6.1vw,78px)/1.02 var(--display);letter-spacing:-5px;margin:25px 0 23px;max-width:690px}.hero h1 em{font-style:normal;color:var(--lime)}.hero-copy{font-size:16px;color:var(--muted);max-width:510px;line-height:1.85}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:999px;font-size:13px;font-weight:700;transition:transform .2s,background .2s,border-color .2s}.btn:hover{transform:translateY(-3px)}.btn-primary{background:var(--lime);color:#14190f}.btn-ghost{border:1px solid var(--line);color:var(--ink)}.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}.availability{display:flex;align-items:center;gap:9px;margin-top:36px;color:var(--muted);font-size:12px}.pulse{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 5px rgba(199,243,106,.1)}
+    .visual{height:455px;position:relative;display:grid;place-items:center;isolation:isolate}.orbit{position:absolute;width:370px;height:370px;border:1px solid rgba(199,243,106,.2);border-radius:50%;transform:rotate(-28deg)}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(145,216,191,.16);border-radius:50%;inset:28px;transform:rotate(50deg)}.orbit:after{inset:65px;transform:rotate(-70deg);border-color:rgba(255,173,120,.2)}.planet{width:210px;height:210px;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 28%,#f4ffc1 0,#b8e66a 13%,#669b5c 37%,#284b3c 67%,#172b25 100%);box-shadow:inset -25px -20px 45px rgba(0,0,0,.4),0 0 90px rgba(155,220,103,.2);z-index:1;animation:float 7s ease-in-out infinite}.planet:before{content:"";position:absolute;width:80px;height:30px;border:1px solid rgba(242,255,199,.3);border-radius:50%;top:80px;left:62px;transform:rotate(-23deg);box-shadow:0 0 20px rgba(255,255,255,.08)}.planet:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(130deg,transparent 45%,rgba(0,0,0,.2) 72%)}.orbit-dot{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--orange);top:82px;right:95px;box-shadow:0 0 22px rgba(255,173,120,.7);z-index:2}.orbit-dot.two{width:8px;height:8px;top:auto;right:auto;bottom:91px;left:105px;background:var(--mint)}.visual-label{position:absolute;z-index:3;font:600 10px var(--display);letter-spacing:2px;color:rgba(243,245,239,.62)}.label-one{top:42px;left:6px}.label-two{right:-3px;bottom:58px}.float-card{position:absolute;z-index:4;background:rgba(29,36,30,.85);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:15px;padding:13px 16px;box-shadow:0 15px 45px rgba(0,0,0,.2)}.float-card small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.4px;text-transform:uppercase}.float-card strong{font:600 14px var(--display)}.card-a{left:0;top:105px}.card-b{right:4px;bottom:106px}.spark{color:var(--lime);font-size:18px;margin-right:7px}
+    .ticker{border-block:1px solid var(--line);padding:17px 0;overflow:hidden}.ticker-inner{display:flex;justify-content:space-around;gap:32px;white-space:nowrap;color:#818b81;font:600 10px var(--display);letter-spacing:2px;text-transform:uppercase}.ticker b{color:var(--lime);font-weight:500}
+    section{padding:104px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:42px}.kicker{color:var(--lime);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700}.section-head h2{font:600 clamp(34px,4.5vw,53px)/1.1 var(--display);letter-spacing:-2.7px;margin:12px 0 0}.section-head p{max-width:360px;color:var(--muted);font-size:13px;margin:0}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px;align-items:start}.about-statement{font:500 clamp(30px,3.2vw,43px)/1.23 var(--display);letter-spacing:-1.8px}.about-statement em{color:var(--lime);font-style:normal}.about-text p{color:var(--muted);font-size:14px;line-height:1.9}.about-text p strong{color:var(--ink);font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}.chip{border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:#c6cec2;font-size:11px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:43px}.number-card{padding:21px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.025),transparent)}.number-card strong{display:block;font:600 29px var(--display);color:var(--lime);letter-spacing:-1px}.number-card span{color:var(--muted);font-size:10px;letter-spacing:.4px}
+    .projects{background:#141815}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.project-card{min-height:355px;border:1px solid var(--line);border-radius:18px;padding:23px;background:var(--panel);display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}.project-card:hover{transform:translateY(-6px);border-color:rgba(199,243,106,.42)}.project-art{height:145px;border-radius:12px;margin-bottom:23px;display:grid;place-items:center;position:relative;overflow:hidden}.art-world{background:radial-gradient(circle at 50% 50%,#385a45,#192c23 55%,#172019)}.art-world:before{content:"";width:100px;height:100px;border-radius:50%;background:linear-gradient(130deg,#d7f48d,#4c9768 55%,#18372f);box-shadow:0 0 50px rgba(181,230,112,.3);position:absolute}.art-world:after{content:"";width:156px;height:52px;border:1px solid rgba(222,247,177,.65);border-radius:50%;transform:rotate(-24deg);position:absolute}.art-ai{background:radial-gradient(circle at 45% 42%,#473c73,#211c36 65%,#1a1923)}.art-ai svg{width:91px;stroke:#c7b5ff;stroke-width:1.4;fill:none}.art-notes{background:radial-gradient(circle at 50% 40%,#59402d,#30271f 60%,#201b17)}.note-lines{width:86px;height:103px;border:1px solid #e8bd8a;border-radius:7px;transform:rotate(7deg);padding:22px 13px;box-shadow:13px 11px 0 rgba(255,173,120,.1)}.note-lines i{display:block;height:2px;background:rgba(255,216,174,.75);margin:0 0 11px}.project-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.project-type{color:var(--lime);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}.status{color:var(--muted);font-size:10px}.project-card h3{font:600 22px var(--display);letter-spacing:-.7px;margin:0 0 9px}.project-card p{color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:21px}.project-link{margin-top:auto;color:var(--lime);font-size:11px;font-weight:700;display:inline-flex;gap:8px;align-items:center}.project-link span{transition:transform .2s}.project-link:hover span{transform:translateX(4px)}
+    .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.blog-card{border:1px solid var(--line);border-radius:17px;padding:23px;background:rgba(255,255,255,.018);display:flex;flex-direction:column;min-height:280px}.blog-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:1.2px;text-transform:uppercase}.blog-symbol{font:500 35px var(--display);color:var(--lime);margin:23px 0 15px}.blog-card h3{font:600 20px/1.25 var(--display);letter-spacing:-.6px;margin-bottom:10px}.blog-card p{color:var(--muted);font-size:12px;line-height:1.8}.blog-card details{margin-top:auto}.blog-card summary{list-style:none;color:var(--lime);font-size:11px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center}.blog-card summary::-webkit-details-marker{display:none}.blog-card summary:after{content:"+";font-size:18px;line-height:1}.blog-card details[open] summary:after{content:"−"}.article-body{border-top:1px solid var(--line);margin-top:15px;padding-top:14px;color:#c1c9bf;font-size:12px;line-height:1.85}.article-body p{color:inherit}
+    .contact{background:linear-gradient(180deg,#141815 0%,#101311 100%)}.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px}.contact-copy h2{font:600 clamp(36px,4.5vw,54px)/1.08 var(--display);letter-spacing:-2.7px;margin:16px 0}.contact-copy h2 em{font-style:normal;color:var(--lime)}.contact-copy p{color:var(--muted);font-size:13px;max-width:360px;line-height:1.9}.social-link{display:inline-flex;margin-top:23px;align-items:center;gap:10px;color:var(--lime);font-size:12px;font-weight:700}.contact-form{border:1px solid var(--line);border-radius:18px;padding:27px;background:rgba(255,255,255,.025)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{margin-bottom:16px}.field label{display:block;color:#b7c0b4;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}.field input,.field textarea{width:100%;border:1px solid var(--line);background:#111612;border-radius:10px;padding:13px;color:var(--ink);outline:none;font-size:12px;transition:border .2s}.field input:focus,.field textarea:focus{border-color:rgba(199,243,106,.6)}.field textarea{min-height:125px;resize:vertical}.form-bottom{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.form-note{font-size:10px;color:var(--muted)}.form-status{font-size:11px;color:var(--lime);margin:15px 0 0;min-height:18px}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:10px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer strong{color:var(--ink);font-family:var(--display)}.backtop{color:var(--lime)}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}@media(max-width:900px){.hero{gap:15px}.visual{transform:scale(.85);margin-inline:-30px}.about-grid,.contact-grid{gap:45px}.project-grid,.blog-grid{grid-template-columns:repeat(2,1fr)}.project-card:last-child,.blog-card:last-child{grid-column:span 2}.section-head{align-items:start;flex-direction:column}.section-head p{max-width:560px}}@media(max-width:650px){.wrap{width:min(100% - 34px,var(--max))}.nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 24px 24px;background:#141815;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:17px}.navlinks.open{display:flex}.navlinks a{font-size:14px}.nav-cta{text-align:center}.hero{padding:67px 0 60px;grid-template-columns:1fr;min-height:auto;gap:0}.hero h1{font-size:clamp(48px,13vw,68px);letter-spacing:-3.8px}.hero-copy{font-size:14px}.visual{height:335px;transform:scale(.76);margin:-18px -40px -16px}.orbit{width:340px;height:340px}.planet{width:188px;height:188px}.ticker-inner{justify-content:flex-start;width:max-content;animation:marquee 24s linear infinite}.ticker-inner span{margin-right:28px}@keyframes marquee{to{transform:translateX(-30%)}}section{padding:75px 0}.about-grid,.contact-grid{grid-template-columns:1fr;gap:28px}.about-statement{font-size:34px}.numbers{gap:8px}.number-card{padding:14px}.number-card strong{font-size:24px}.number-card span{font-size:9px}.project-grid,.blog-grid{grid-template-columns:1fr}.project-card:last-child,.blog-card:last-child{grid-column:auto}.project-card{min-height:330px}.blog-card{min-height:260px}.form-row{grid-template-columns:1fr;gap:0}.contact-form{padding:19px}.footer-inner{align-items:flex-start;flex-direction:column}.visual-label{font-size:9px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Rayhan home">RAYHAN<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="navlinks" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#contact" class="nav-cta">Let's talk ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Independent learner · Curious builder</div>
+        <h1>I turn big questions into <em>things worth exploring.</em></h1>
+        <p class="hero-copy">I'm Rayhan — a student fascinated by science, technology, and the ideas that shape our world. I learn, experiment, and share what I discover along the way.</p>
+        <div class="actions"><a class="btn btn-primary" href="#projects">Explore my work <span>↗</span></a><a class="btn btn-ghost" href="#about">A little about me</a></div>
+        <div class="availability"><span class="pulse"></span> Always learning. Always building.</div>
+      </div>
+      <div class="visual" aria-label="Abstract glowing planet and orbital rings">
+        <div class="orbit"></div><div class="planet"></div><div class="orbit-dot"></div><div class="orbit-dot two"></div>
+        <span class="visual-label label-one">CURIOSITY / 001</span><span class="visual-label label-two">IDEAS IN ORBIT</span>
+        <div class="float-card card-a"><small>Current focus</small><strong><span class="spark">✳</span>Science stories</strong></div>
+        <div class="float-card card-b"><small>Mindset</small><strong>Learn → Build → Share</strong></div>
+      </div>
+    </section>
+
+    <div class="ticker"><div class="wrap ticker-inner"><span>PHYSICS <b>✳</b></span><span>CHEMISTRY <b>✳</b></span><span>MATHEMATICS <b>✳</b></span><span>BIOLOGY <b>✳</b></span><span>TECHNOLOGY <b>✳</b></span><span>STORYTELLING <b>✳</b></span></div></div>
+
+    <section class="wrap" id="about">
+      <div class="section-head"><div><div class="kicker">01 / About me</div><h2>Curious by nature.<br>Builder by choice.</h2></div><p>A little context about what drives me, what I’m learning, and the kind of things I want to create.</p></div>
+      <div class="about-grid">
+        <div class="about-statement">The universe is full of questions. I want to spend my life <em>asking better ones.</em></div>
+        <div class="about-text">
+          <p>I'm Rayhan, a student who loves understanding how things work — from the tiny building blocks of matter to the biggest structures in the universe. Science gives me questions; technology gives me tools to explore them.</p>
+          <p>I'm especially interested in <strong>physics, chemistry, biology, mathematics, and AI</strong>. I also enjoy turning complex ideas into clear, engaging stories through my science project, <strong>World Scope</strong>.</p>
+          <p>This portfolio is my little corner of the internet: a place to collect projects, share notes, and document the journey from curiosity to creation.</p>
+          <div class="chips"><span class="chip">Physics</span><span class="chip">Chemistry</span><span class="chip">Biology</span><span class="chip">Mathematics</span><span class="chip">AI & technology</span><span class="chip">Science communication</span></div>
+        </div>
+      </div>
+      <div class="numbers"><div class="number-card"><strong>01</strong><span>Science storytelling project</span></div><div class="number-card"><strong>05+</strong><span>Fields I love exploring</span></div><div class="number-card"><strong>∞</strong><span>Questions still to ask</span></div></div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">02 / Selected work</div><h2>Projects & experiments.</h2></div><p>Some things I’m building, learning, or exploring. This collection will grow as I do.</p></div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-art art-world" aria-hidden="true"></div>
+            <div class="project-top"><span class="project-type">Science storytelling</span><span class="status">● Ongoing</span></div>
+            <h3>World Scope</h3><p>A science video project that explores fascinating questions about space, the human mind, and the world around us — one story at a time.</p>
+            <a class="project-link" href="https://github.com/rayha445/World-Scope-" target="_blank" rel="noopener">Explore the GitHub project <span>↗</span></a>
+          </article>
+          <article class="project-card">
+            <div class="project-art art-ai" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 9 88 31v38L50 91 12 69V31z"/><path d="m50 9 0 82M12 31l76 38M88 31 12 69"/><circle cx="50" cy="50" r="15"/><path d="M50 35v30M35 50h30"/></svg></div>
+            <div class="project-top"><span class="project-type">Creative technology</span><span class="status">● Exploring</span></div>
+            <h3>AI Workflow Lab</h3><p>Learning how AI tools can support research, writing, voice, and visual storytelling — while keeping human ideas at the centre.</p>
+            <a class="project-link" href="#blog">Read what I’m learning <span>↗</span></a>
+          </article>
+          <article class="project-card">
+            <div class="project-art art-notes" aria-hidden="true"><div class="note-lines"><i></i><i></i><i></i><i></i></div></div>
+            <div class="project-top"><span class="project-type">Learning journal</span><span class="status">● Growing</span></div>
+            <h3>Curiosity Notes</h3><p>A growing collection of explanations, questions, and small discoveries from my journey through science and mathematics.</p>
+            <a class="project-link" href="#blog">Browse the notes <span>↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="blog">
+      <div class="section-head"><div><div class="kicker">03 / The notebook</div><h2>Ideas worth sharing.</h2></div><p>Short reads about science, learning, and technology. Open an article to read the full note.</p></div>
+      <div class="blog-grid">
+        <article class="blog-card"><div class="blog-meta"><span>Mind & memory</span><span>01 / Note</span></div><div class="blog-symbol">◌</div><h3>Why do we forget our dreams so quickly?</h3><p>Dreams can feel vivid at night and disappear by breakfast. The science of memory helps explain why.</p><details><summary>Read article</summary><div class="article-body"><p>Dreams are experiences, but remembering an experience later depends on how the brain encodes and consolidates it. During sleep, the brain moves through different states, and the chemistry and activity involved in building durable memories are not the same as when we are fully awake.</p><p>When we wake up, a dream can also be interrupted by new sights, sounds, and thoughts. Without revisiting it, its details may fade quickly. That is why writing down a dream as soon as you wake can help preserve what you remember — even if the full story is already slipping away.</p></div></details></article>
+        <article class="blog-card"><div class="blog-meta"><span>Space & physics</span><span>02 / Note</span></div><div class="blog-symbol">✳</div><h3>What makes a black hole so strange?</h3><p>It is not a cosmic vacuum cleaner. A black hole is a place where gravity changes what escape can mean.</p><details><summary>Read article</summary><div class="article-body"><p>A black hole forms when enough mass is compressed into a small enough region that an event horizon surrounds it. Inside that boundary, every possible future path points farther inward. Not even light can travel back out to a distant observer.</p><p>From far away, a black hole's gravity behaves like the gravity of any other object with the same mass. It does not roam through space sucking everything in. The truly remarkable part is the event horizon: a boundary in spacetime that changes which paths are possible.</p></div></details></article>
+        <article class="blog-card"><div class="blog-meta"><span>Learning & ideas</span><span>03 / Note</span></div><div class="blog-symbol">⌘</div><h3>How can you learn a difficult idea?</h3><p>Understanding grows when you do more than reread. Try retrieving, explaining, and revisiting an idea.</p><details><summary>Read article</summary><div class="article-body"><p>When a topic feels difficult, reading the same paragraph again can create a feeling of familiarity without proving that you can use the idea. A stronger test is to close the book and try to explain the concept in your own words.</p><p>Then check what you missed, practise with a new example, and return to the idea after some time has passed. This combination of active recall, feedback, and spaced practice turns learning into something you actively do — not just something you look at.</p></div></details></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy"><div class="kicker">04 / Get in touch</div><h2>Have a question or an idea? <em>Let's connect.</em></h2><p>I'm always happy to hear from curious people, fellow learners, and creators. Send a note and let's start a conversation.</p><a class="social-link" href="https://github.com/rayha445" target="_blank" rel="noopener">Find me on GitHub ↗</a></div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row"><div class="field"><label for="name">Your name</label><input id="name" name="name" placeholder="What should I call you?" required maxlength="80" /></div><div class="field"><label for="email">Your email</label><input id="email" name="email" type="email" placeholder="you@example.com" required maxlength="120" /></div></div>
+          <div class="field"><label for="message">Your message</label><textarea id="message" name="message" placeholder="Tell me what's on your mind..." required maxlength="3000"></textarea></div>
+          <div class="form-bottom"><button class="btn btn-primary" type="submit">Prepare message <span>↗</span></button><span class="form-note">Your message stays in your browser until you choose to send it.</span></div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><div>© <span id="year"></span> <strong>RAYHAN.</strong> Built with curiosity.</div><div>Science · Ideas · Possibility <a class="backtop" href="#home">　Back to top ↑</a></div></div></footer>
+
+  <script>
+    // Add an email address here to let the form open a ready-to-send email.
+    // Leave blank to copy the message so no contact details are exposed publicly.
+    const CONTACT_EMAIL = "";
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.textContent = open ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("contactForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const subject = "Portfolio message from " + data.get("name");
+      const body = "Name: " + data.get("name") + "\nEmail: " + data.get("email") + "\n\n" + data.get("message");
+      const status = document.getElementById("formStatus");
+      if (CONTACT_EMAIL.trim()) {
+        window.location.href = "mailto:" + encodeURIComponent(CONTACT_EMAIL.trim()) + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        status.textContent = "Your email app is opening with the message ready to send.";
+      } else {
+        try {
+          await navigator.clipboard.writeText(subject + "\n\n" + body);
+          status.textContent = "Message copied. Paste it into an email or GitHub message to send it.";
+        } catch (error) {
+          status.textContent = "Copy is unavailable in this browser. Select your message and copy it manually.";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
