@@ -23,6 +23,39 @@
     .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.blog-card{border:1px solid var(--line);border-radius:17px;padding:23px;background:rgba(255,255,255,.018);display:flex;flex-direction:column;min-height:280px}.blog-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:1.2px;text-transform:uppercase}.blog-symbol{font:500 35px var(--display);color:var(--lime);margin:23px 0 15px}.blog-card h3{font:600 20px/1.25 var(--display);letter-spacing:-.6px;margin-bottom:10px}.blog-card p{color:var(--muted);font-size:12px;line-height:1.8}.blog-card details{margin-top:auto}.blog-card summary{list-style:none;color:var(--lime);font-size:11px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center}.blog-card summary::-webkit-details-marker{display:none}.blog-card summary:after{content:"+";font-size:18px;line-height:1}.blog-card details[open] summary:after{content:"−"}.article-body{border-top:1px solid var(--line);margin-top:15px;padding-top:14px;color:#c1c9bf;font-size:12px;line-height:1.85}.article-body p{color:inherit}
     .contact{background:linear-gradient(180deg,#141815 0%,#101311 100%)}.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px}.contact-copy h2{font:600 clamp(36px,4.5vw,54px)/1.08 var(--display);letter-spacing:-2.7px;margin:16px 0}.contact-copy h2 em{font-style:normal;color:var(--lime)}.contact-copy p{color:var(--muted);font-size:13px;max-width:360px;line-height:1.9}.social-link{display:inline-flex;margin-top:23px;align-items:center;gap:10px;color:var(--lime);font-size:12px;font-weight:700}.contact-form{border:1px solid var(--line);border-radius:18px;padding:27px;background:rgba(255,255,255,.025)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{margin-bottom:16px}.field label{display:block;color:#b7c0b4;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}.field input,.field textarea{width:100%;border:1px solid var(--line);background:#111612;border-radius:10px;padding:13px;color:var(--ink);outline:none;font-size:12px;transition:border .2s}.field input:focus,.field textarea:focus{border-color:rgba(199,243,106,.6)}.field textarea{min-height:125px;resize:vertical}.form-bottom{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.form-note{font-size:10px;color:var(--muted)}.form-status{font-size:11px;color:var(--lime);margin:15px 0 0;min-height:18px}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:10px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer strong{color:var(--ink);font-family:var(--display)}.backtop{color:var(--lime)}
     @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}@media(max-width:900px){.hero{gap:15px}.visual{transform:scale(.85);margin-inline:-30px}.about-grid,.contact-grid{gap:45px}.project-grid,.blog-grid{grid-template-columns:repeat(2,1fr)}.project-card:last-child,.blog-card:last-child{grid-column:span 2}.section-head{align-items:start;flex-direction:column}.section-head p{max-width:560px}}@media(max-width:650px){.wrap{width:min(100% - 34px,var(--max))}.nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 24px 24px;background:#141815;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:17px}.navlinks.open{display:flex}.navlinks a{font-size:14px}.nav-cta{text-align:center}.hero{padding:67px 0 60px;grid-template-columns:1fr;min-height:auto;gap:0}.hero h1{font-size:clamp(48px,13vw,68px);letter-spacing:-3.8px}.hero-copy{font-size:14px}.visual{height:335px;transform:scale(.76);margin:-18px -40px -16px}.orbit{width:340px;height:340px}.planet{width:188px;height:188px}.ticker-inner{justify-content:flex-start;width:max-content;animation:marquee 24s linear infinite}.ticker-inner span{margin-right:28px}@keyframes marquee{to{transform:translateX(-30%)}}section{padding:75px 0}.about-grid,.contact-grid{grid-template-columns:1fr;gap:28px}.about-statement{font-size:34px}.numbers{gap:8px}.number-card{padding:14px}.number-card strong{font-size:24px}.number-card span{font-size:9px}.project-grid,.blog-grid{grid-template-columns:1fr}.project-card:last-child,.blog-card:last-child{grid-column:auto}.project-card{min-height:330px}.blog-card{min-height:260px}.form-row{grid-template-columns:1fr;gap:0}.contact-form{padding:19px}.footer-inner{align-items:flex-start;flex-direction:column}.visual-label{font-size:9px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  
+    /* Modern v2 polish */
+    :root{--lime:#cfff70;--bg:#090d0b;--panel:#121915;--line:rgba(230,244,226,.1)}
+    body{background:radial-gradient(ellipse at 80% 0%,rgba(93,135,79,.13),transparent 35%),radial-gradient(ellipse at 0% 48%,rgba(55,107,87,.09),transparent 30%),var(--bg)}
+    .topbar{background:rgba(9,13,11,.76);border-color:rgba(207,255,112,.13)}
+    .brand{font-size:23px;letter-spacing:-1.6px}
+    .navlinks a{font-weight:600}
+    .hero{min-height:690px;padding-top:110px;padding-bottom:105px}
+    .hero h1{font-size:clamp(54px,7.4vw,94px);letter-spacing:-6px;max-width:760px}
+    .hero h1 em{background:linear-gradient(110deg,#d9ff91,#91d8bf 75%);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .hero-copy{font-size:17px}
+    .visual{filter:drop-shadow(0 25px 70px rgba(145,216,191,.1))}
+    .orbit{border-style:dashed;animation:orbitSpin 55s linear infinite}
+    .planet{background:radial-gradient(circle at 30% 25%,#f3ffc9 0,#b9ef75 12%,#4f986a 38%,#1e4438 70%,#0d211c 100%);box-shadow:inset -28px -24px 48px rgba(0,0,0,.46),0 0 100px rgba(155,220,103,.28)}
+    .float-card{border-color:rgba(207,255,112,.18);box-shadow:0 20px 65px rgba(0,0,0,.32)}
+    .btn-primary{box-shadow:0 8px 30px rgba(207,255,112,.16)}
+    .btn-primary:hover{box-shadow:0 12px 38px rgba(207,255,112,.25)}
+    .ticker{background:rgba(255,255,255,.015)}
+    .section-head h2{letter-spacing:-3px}
+    .number-card,.project-card,.blog-card,.contact-form{background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border-color:rgba(230,244,226,.1);box-shadow:0 18px 55px rgba(0,0,0,.12)}
+    .project-card{backdrop-filter:blur(12px)}
+    .project-card:hover,.blog-card:hover{border-color:rgba(207,255,112,.38);box-shadow:0 22px 65px rgba(0,0,0,.24)}
+    .project-art{border:1px solid rgba(255,255,255,.06)}
+    .contact{background:radial-gradient(ellipse at 85% 30%,rgba(97,135,78,.13),transparent 42%),#0b100d}
+    .field input:focus,.field textarea:focus{box-shadow:0 0 0 3px rgba(207,255,112,.08)}
+    .ai-float{position:fixed;right:25px;bottom:24px;z-index:30;display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:999px;background:linear-gradient(120deg,#d5ff82,#91d8bf);color:#101710;font-size:12px;font-weight:800;box-shadow:0 12px 40px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.15);transition:transform .2s,box-shadow .2s}
+    .ai-float:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+    .ai-float .ai-icon{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(16,23,16,.12);font-size:15px}
+    .ai-float small{display:block;font-size:9px;font-weight:600;opacity:.68;letter-spacing:.5px}
+    .ai-float span:last-child{line-height:1.2}
+    @keyframes orbitSpin{to{transform:rotate(332deg)}}
+    @media(max-width:650px){.hero{padding-top:70px;padding-bottom:60px}.hero h1{font-size:clamp(48px,13vw,72px);letter-spacing:-4px}.hero-copy{font-size:14px}.ai-float{right:14px;bottom:14px;padding:11px 14px}.ai-float small{display:none}}
+
   </style>
 </head>
 <body>
@@ -32,7 +65,7 @@
       <a class="brand" href="#home" aria-label="Rayhan home">RAYHAN<span>.</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="navlinks" id="navLinks" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#contact" class="nav-cta">Let's talk ↗</a>
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="https://huggingface.co/chat/" target="_blank" rel="noopener">AI Lab ↗</a><a href="#contact" class="nav-cta">Let's talk ↗</a>
       </nav>
     </div>
   </header>
@@ -118,6 +151,7 @@
     </section>
   </main>
 
+  <a class="ai-float" href="https://huggingface.co/chat/" target="_blank" rel="noopener" aria-label="Open Hugging Face AI chat"><span class="ai-icon">✳</span><span>Ask AI<small>POWERED BY HUGGING FACE</small></span></a>
   <footer class="footer"><div class="wrap footer-inner"><div>© <span id="year"></span> <strong>RAYHAN.</strong> Built with curiosity.</div><div>Science · Ideas · Possibility <a class="backtop" href="#home">　Back to top ↑</a></div></div></footer>
 
   <script>
