@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101311" />
+  <meta name="theme-color" content="#f6f2ea" />
   <meta name="description" content="Rayhan's personal portfolio — science, technology, creative projects, and ideas in progress." />
   <title>Rayhan — Curiosity in Motion</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23c7f36a'/%3E%3Cpath d='M12 29V11h10c5 0 8 3 8 7 0 3-2 5-5 6l6 5h-8l-5-5h-1v5z' fill='%23101311'/%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23dc6b45'/%3E%3Cpath d='M12 29V11h10c5 0 8 3 8 7 0 3-2 5-5 6l6 5h-8l-5-5h-1v5z' fill='%23101311'/%3E%3C/svg%3E" />
   <style>
     :root{--bg:#101311;--panel:#171c18;--panel-2:#1d241e;--ink:#f3f5ef;--muted:#a2aaa0;--line:rgba(237,244,229,.12);--lime:#c7f36a;--mint:#91d8bf;--orange:#ffad78;--display:"Space Grotesk",sans-serif;--body:"DM Sans",sans-serif;--max:1160px}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:94px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}.grain{position:fixed;inset:0;pointer-events:none;opacity:.035;z-index:10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
@@ -102,6 +102,110 @@
     }
     @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.ai-float{animation:none}}
 
+  
+    /* Editorial warm redesign — inspired by the Qwen reference, adapted to Rayhan's real work */
+    :root{
+      --bg:#f6f2ea;--panel:#fffdf8;--panel-2:#eee8dd;--ink:#211f1b;
+      --muted:#706b62;--line:rgba(39,35,29,.14);--lime:#dc6b45;
+      --mint:#6b9581;--orange:#e18a54;--display:"Playfair Display",Georgia,serif;
+      --body:"DM Sans",Arial,sans-serif;--max:1200px
+    }
+    html{background:var(--bg);color-scheme:light}
+    body{background:radial-gradient(ellipse at 78% 0%,rgba(220,107,69,.075),transparent 34%),var(--bg);color:var(--ink)}
+    ::selection{background:#dc6b45;color:#fffdf8}
+    .grain{opacity:.018}
+    .topbar{background:rgba(246,242,234,.9);border-bottom:1px solid var(--line)}
+    .brand{font-size:25px;letter-spacing:-1.4px;color:var(--ink)}
+    .brand span{color:var(--lime)}
+    .navlinks a{color:#68635b;font-weight:600}
+    .navlinks a:hover,.navlinks a.active{color:var(--lime)}
+    .nav-cta{border-color:rgba(220,107,69,.48);color:#bd5736!important}
+    .menu-btn{color:var(--ink);border-color:var(--line)}
+    .navlinks.open{background:#f6f2ea;border-color:var(--line)}
+    .hero{min-height:650px;padding-top:105px;padding-bottom:90px}
+    .eyebrow,.kicker{color:#bd5736}
+    .hero .eyebrow{border-color:rgba(220,107,69,.22);background:rgba(220,107,69,.055)}
+    .hero .eyebrow:before{background:var(--lime);box-shadow:0 0 10px rgba(220,107,69,.2)}
+    .hero h1{font-size:clamp(52px,6.5vw,86px);line-height:1.06;letter-spacing:-2.8px;color:#211f1b}
+    .hero h1 em,.about-statement em,.contact-copy h2 em{color:#c65e3d}
+    .hero-copy,.section-head p,.about-text p,.project-card p,.blog-card p,.contact-copy p{color:#706b62}
+    .availability{color:#706b62}
+    .pulse{background:#5e9277;box-shadow:0 0 0 5px rgba(94,146,119,.12)}
+    .btn-primary{background:#dc6b45;color:#fffdf8;box-shadow:0 8px 24px rgba(188,82,49,.14)}
+    .btn-primary:hover{background:#c95d3b;box-shadow:0 12px 32px rgba(188,82,49,.2)}
+    .btn-ghost{border-color:rgba(39,35,29,.2);color:#34312b}
+    .btn-ghost:hover{border-color:#dc6b45;color:#bd5736}
+    .visual{filter:drop-shadow(0 20px 45px rgba(110,78,48,.08))}
+    .orbit{border-color:rgba(188,104,69,.25)}
+    .orbit:before{border-color:rgba(88,130,106,.2)}
+    .orbit:after{border-color:rgba(220,107,69,.24)}
+    .planet{background:radial-gradient(circle at 31% 26%,#fff1c4 0,#f4c47e 14%,#cf8155 39%,#8b654d 68%,#594a40 100%);box-shadow:inset -25px -22px 42px rgba(61,38,26,.28),0 0 75px rgba(220,144,90,.17)}
+    .planet:before{border-color:rgba(255,248,225,.6)}
+    .orbit-dot{background:#dc6b45;box-shadow:0 0 20px rgba(220,107,69,.5)}
+    .orbit-dot.two{background:#6b9581}
+    .visual-label{color:rgba(50,44,36,.58)}
+    .float-card{background:rgba(255,253,248,.92);border-color:rgba(39,35,29,.12);color:#211f1b;box-shadow:0 15px 42px rgba(76,57,38,.1)}
+    .float-card small{color:#81796e}
+    .spark{color:#dc6b45}
+    .ticker{border-color:var(--line);background:rgba(255,255,255,.22)}
+    .ticker-inner{color:#81796e}
+    section{scroll-margin-top:84px}
+    .section-head h2{color:#211f1b;letter-spacing:-1.8px}
+    .kicker:after{background:rgba(220,107,69,.55)}
+    .about-statement{color:#29251f}
+    .chip{border-color:rgba(39,35,29,.15);color:#5f594f;background:rgba(255,253,248,.55)}
+    .number-card{background:rgba(255,253,248,.7);border-color:var(--line);box-shadow:0 10px 30px rgba(70,53,34,.035)}
+    .number-card strong{color:#c65e3d}
+    .number-card span{color:#756f65}
+    .projects{background:#eee8dd}
+    .project-card,.blog-card{background:#fffdf8;border-color:rgba(39,35,29,.12);box-shadow:0 12px 34px rgba(70,53,34,.045)}
+    .project-card:hover,.blog-card:hover{border-color:rgba(220,107,69,.4);box-shadow:0 18px 42px rgba(70,53,34,.09)}
+    .project-type{color:#bd5736}
+    .status{color:#777064}
+    .project-card h3,.blog-card h3{color:#25221d}
+    .project-link,.blog-card summary{color:#bd5736}
+    .art-world{background:radial-gradient(circle at 50% 50%,#e8b27d,#c47d59 48%,#7e5d4a)}
+    .art-world:before{background:linear-gradient(130deg,#ffe6a8,#db9a66 55%,#8e654d);box-shadow:0 0 40px rgba(255,221,168,.28)}
+    .art-world:after{border-color:rgba(255,245,220,.72)}
+    .art-ai{background:radial-gradient(circle at 45% 42%,#b7a9d6,#80719f 65%,#5e5474)}
+    .art-ai svg{stroke:#fff7e9}
+    .art-notes{background:radial-gradient(circle at 50% 40%,#e6c7a2,#c59b76 60%,#99775c)}
+    .note-lines{border-color:#fff1d9;box-shadow:13px 11px 0 rgba(92,62,39,.1)}
+    .note-lines i{background:rgba(255,246,226,.85)}
+    .art-portfolio{background:radial-gradient(circle at 50% 40%,#e8a27d,#c65e3d 65%,#87452f);display:grid;place-items:center}
+    .portfolio-mark{font:700 72px "Playfair Display",serif;color:#fff5e8;letter-spacing:-7px;text-shadow:0 8px 25px rgba(67,32,21,.2)}
+    .blog-meta{color:#80796e}
+    .blog-symbol{color:#bd5736;border-color:rgba(220,107,69,.2);background:rgba(220,107,69,.06)}
+    .article-body{border-color:var(--line);color:#625b51}
+    .contact{background:linear-gradient(180deg,#eee8dd 0%,#f6f2ea 100%)}
+    .contact-copy h2{color:#211f1b}
+    .social-link{color:#bd5736}
+    .contact-form{background:#fffdf8;border-color:rgba(39,35,29,.14);box-shadow:0 22px 65px rgba(70,53,34,.08)}
+    .field label{color:#665f55}
+    .field input,.field textarea{background:#fffefa;border-color:rgba(39,35,29,.17);color:#211f1b}
+    .field input::placeholder,.field textarea::placeholder{color:#9b9387}
+    .field input:focus,.field textarea:focus{border-color:rgba(220,107,69,.65);background:#fffefa;box-shadow:0 0 0 3px rgba(220,107,69,.09)}
+    .form-note{color:#777064}
+    .form-status{color:#4c8064}
+    .footer{background:#eee8dd;border-color:var(--line);color:#777064}
+    .footer strong{color:#211f1b}
+    .backtop{color:#bd5736}
+    .ai-float{background:linear-gradient(120deg,#dc6b45,#e58b60);color:#fffdf8;box-shadow:0 12px 34px rgba(113,58,35,.2)}
+    .ai-float .ai-icon{background:rgba(255,255,255,.18)}
+    .ai-float small{opacity:.82}
+    .scroll-progress span{background:linear-gradient(90deg,#dc6b45,#e7a16c);box-shadow:0 0 12px rgba(220,107,69,.35)}
+    .skip-link{background:#dc6b45;color:#fffdf8}
+    a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(189,87,54,.72);outline-offset:3px}
+    @media(max-width:900px){.hero{padding-top:80px}.about-grid,.contact-grid{gap:38px}}
+    @media(max-width:650px){
+      .hero{padding-top:66px;padding-bottom:55px}
+      .hero h1{font-size:clamp(46px,12.5vw,68px);letter-spacing:-2px}
+      .section-head h2{letter-spacing:-1.3px}
+      .navlinks.open{background:#f6f2ea}
+      .ai-float{background:linear-gradient(120deg,#dc6b45,#e58b60)}
+    }
+    @media(prefers-reduced-motion:reduce){.orbit,.planet,.ai-float{animation:none!important}}
+
   </style>
 </head>
 <body>
@@ -113,7 +217,7 @@
       <a class="brand" href="#home" aria-label="Rayhan home">RAYHAN<span>.</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="navlinks" id="navLinks" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="https://huggingface.co/chat/" target="_blank" rel="noopener">AI Lab ↗</a><a href="#contact" class="nav-cta">Let's talk ↗</a>
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="https://huggingface.co/chat/" target="_blank" rel="noopener">Hugging Face Chat ↗</a><a href="#contact" class="nav-cta">Let's talk ↗</a>
       </nav>
     </div>
   </header>
@@ -173,6 +277,12 @@
             <h3>Curiosity Notes</h3><p>A growing collection of explanations, questions, and small discoveries from my journey through science and mathematics.</p>
             <a class="project-link" href="#blog">Browse the notes <span>↗</span></a>
           </article>
+          <article class="project-card">
+            <div class="project-art art-portfolio" aria-hidden="true"><div class="portfolio-mark">R.</div></div>
+            <div class="project-top"><span class="project-type">Personal web project</span><span class="status">● Live</span></div>
+            <h3>Personal Portfolio</h3><p>A home for my interests, projects, learning notes, and experiments — designed to grow as I learn and build.</p>
+            <a class="project-link" href="https://rayhan-personal-portfolio.vercel.app" target="_blank" rel="noopener">Visit the live website <span>↗</span></a>
+          </article>
         </div>
       </div>
     </section>
@@ -199,7 +309,7 @@
     </section>
   </main>
 
-  <a class="ai-float" href="https://huggingface.co/chat/" target="_blank" rel="noopener" aria-label="Open Hugging Face AI chat"><span class="ai-icon">✳</span><span>Ask AI<small>POWERED BY HUGGING FACE</small></span></a>
+  <a class="ai-float" href="https://huggingface.co/chat/" target="_blank" rel="noopener" aria-label="Open Hugging Face Chat"><span class="ai-icon">✳</span><span>Explore AI<small>HUGGING FACE CHAT ↗</small></span></a>
   <footer class="footer"><div class="wrap footer-inner"><div>© <span id="year"></span> <strong>RAYHAN.</strong> Built with curiosity.</div><div>Science · Ideas · Possibility <a class="backtop" href="#home">　Back to top ↑</a></div></div></footer>
 
   <script>
